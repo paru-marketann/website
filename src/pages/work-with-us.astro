@@ -41,13 +41,15 @@ const changes = [
         {drift.map((d) => (
           <li class={`drift-item drift--${d.kind}`}>
             <p class="drift-meta"><b>{d.team}</b> {d.thing}</p>
+            <div class="art-wrap">
             <div class="art" aria-hidden="true">
               {d.kind === 'logo' && <span class="art-logo"><span class="art-mark">YourBrand</span></span>}
               {d.kind === 'colour' && (<><span class="chip chip--yours"><i>Yours</i></span><span class="chip chip--ai art-mark"><i>AI’s</i></span></>)}
               {d.kind === 'font' && (<><span class="art-good">Big news</span><span class="art-bad art-mark">Big news</span></>)}
               {d.kind === 'voice' && <span class="art-voice">Unlock synergy at scale!</span>}
             </div>
-            <p class="drift-slip"><span class="drift-x" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="square"/></svg></span>{d.slip}</p>
+            <p class="drift-slip"><svg class="drift-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="square"/></svg>{d.slip}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -105,9 +107,11 @@ const changes = [
   .art{position:relative;aspect-ratio:16/10;border-radius:6px;background:#EDEBE6;color:#0B0B0C;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
   /* the reviewer's mark: a coral frame round whatever slipped */
   .art-mark{outline:2px solid #F2603F;outline-offset:6px}
-  .drift-slip{display:flex;align-items:center;gap:10px;margin:16px 0 0;font:500 16px/1.3 var(--mk-font);color:var(--mk-text)}
-  .drift-x{flex:none;width:20px;height:20px;background:#F2603F;display:grid;place-items:center}
-  .drift-x svg{width:20px;height:20px;display:block}
+  /* what slipped, pinned to the picture like a reviewer's flag (inside the AI half for the colour one) */
+  .art-wrap{position:relative}
+  .drift-slip{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;margin:0;padding:6px 10px 6px 6px;background:#F2603F;font:500 14px/1 var(--mk-font);color:#fff;white-space:nowrap}
+  .drift-x{flex:none;width:16px;height:16px;display:block}
+  .drift--colour .drift-slip{top:16px;right:16px;max-width:calc(71.4% - 24px);white-space:normal;line-height:1.2}
   /* Sales: the wordmark squashed */
   .art-logo{font:400 clamp(22px,2.2vw,30px)/1 var(--mk-display);display:inline-block;transform:scale(1.45,.62)}
   .art-logo .art-mark{outline-offset:10px;outline-width:3px}
@@ -115,7 +119,7 @@ const changes = [
   .drift--colour .art{gap:0;align-items:stretch}
   .chip{flex:1;display:flex;align-items:flex-end;padding:10px 12px}
   .chip i{font:700 11px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#0B0B0C;opacity:.7}
-  .chip--yours{background:#F6C443}
+  .chip--yours{flex:.4;background:#F6C443}
   .chip--ai{background:#E2C25A;outline-offset:-8px}
   /* Product: the heading in the brand font, then the same heading in a stand-in serif, framed */
   .drift--font .art{flex-direction:column;gap:14px}
@@ -136,8 +140,11 @@ const changes = [
     .drift-title{margin-top:72px}
     .drift{gap:28px 16px;margin-top:28px}
     .drift-meta{font-size:13px;margin-bottom:8px}
-    .drift-slip{font-size:14px;gap:8px;margin-top:12px}
-    .drift-x,.drift-x svg{width:16px;height:16px}
+    .drift-slip{top:8px;right:8px;font-size:11px;gap:4px;padding:4px 7px 4px 4px}
+    .drift--colour .drift-slip{top:14px;right:14px;max-width:calc(71.4% - 24px)}
+    .drift-x{width:12px;height:12px}
+    .art-logo,.art-voice{margin-top:22px}
+    .drift--font .art{padding-top:22px;gap:8px}
     .art-logo{font-size:15px}
     .art-logo .art-mark{outline-offset:6px;outline-width:2px}
     .art-voice{font-size:14px;line-height:2;padding:0 10px;text-underline-offset:4px}
