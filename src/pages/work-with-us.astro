@@ -32,43 +32,44 @@ const changes = [
       <h1>We help companies use AI everywhere and still look like themselves</h1>
       <h2 class="drift-title">Every team makes things with AI now. <span>It gets close to your brand, but not exactly.</span></h2>
       <ul class="desk" aria-label="Four things teams made with AI, each with what it got wrong">
-        <li class="piece-wrap pw--deck" style="--i:0">
+        <li class="piece-wrap" style="--i:0">
           <p class="cap"><b>Sales</b> Pitch deck</p>
           <div class="piece deck" aria-hidden="true">
-            <span class="yb-logo mark">YourBrand</span>
+            <span class="mark mark--logo"><span class="tag"><svg class="tag-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Logo stretched</span><span class="yb-logo">YourBrand</span></span>
             <p class="deck-h">Plan less.<br>Ship more.</p>
             <p class="deck-f">Q3 sales review</p>
           </div>
-          <div class="fix fix--deck"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Logo stretched</span><span class="fix-k">Should be</span><span class="yb-logo">YourBrand</span></div>
+          <p class="should"><span class="should-k">Should be</span><span class="yb-logo">YourBrand</span></p>
         </li>
-        <li class="piece-wrap pw--ad" style="--i:1">
+        <li class="piece-wrap" style="--i:1">
           <p class="cap"><b>HR</b> Job advert</p>
-          <div class="piece ad mark mark--in" aria-hidden="true">
+          <div class="piece ad" aria-hidden="true">
+            <span class="mark mark--in"><span class="tag"><svg class="tag-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Colour nearly right</span></span>
             <p class="ad-k">We’re hiring</p>
             <p class="ad-h">Senior designer</p>
             <span class="ad-b">Apply now</span>
           </div>
-          <div class="fix fix--ad"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Colour nearly right</span><span class="chips" aria-hidden="true"><span class="chipc" style="background:#1FA39A"><i>Yours</i></span><span class="chipc" style="background:#5BBF9C"><i>AI’s</i></span></span></div>
+          <p class="should"><span class="should-k">Should be</span><span class="sw" style="background:#1FA39A"></span><span class="sw-l">Your teal</span><span class="sw sw--off" style="background:#5BBF9C"></span><span class="sw-l">Not this one</span></p>
         </li>
-        <li class="piece-wrap pw--email" style="--i:2">
+        <li class="piece-wrap" style="--i:2">
           <p class="cap"><b>Product</b> Launch email</p>
           <div class="piece email" aria-hidden="true">
             <div class="email-top"><span class="yb-logo yb-logo--sm">YourBrand</span></div>
             <div class="email-body">
-              <p class="email-h mark">Big news</p>
-              <i class="ln"></i><i class="ln"></i><i class="ln ln--s"></i>
+              <p class="email-h mark"><span class="tag"><svg class="tag-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Wrong font</span>Big news</p>
+              <i class="ln"></i><i class="ln ln--s"></i>
               <span class="email-b">See what’s new</span>
             </div>
           </div>
-          <div class="fix fix--email"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Wrong font</span><span class="fix-k">Should be</span><span class="fix-font">Big news</span></div>
+          <p class="should"><span class="should-k">Should be</span><span class="should-font">Big news</span></p>
         </li>
-        <li class="piece-wrap pw--banner" style="--i:3">
+        <li class="piece-wrap" style="--i:3">
           <p class="cap"><b>Events</b> Banner</p>
           <div class="piece banner" aria-hidden="true">
-            <p class="banner-h"><span class="squig">Unlock synergy at scale!</span></p>
+            <p class="banner-h"><span class="squig"><span class="tag"><svg class="tag-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Doesn’t sound like you</span>Unlock synergy at scale!</span></p>
             <p class="banner-f">YourBrand Live</p>
           </div>
-          <div class="fix fix--banner"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Doesn’t sound like you</span><span class="fix-k">Should sound like</span><span class="fix-voice">Come and say hello.</span></div>
+          <p class="should"><span class="should-k">Should sound like</span><span class="should-font">Come and say hello.</span></p>
         </li>
       </ul>
     </div>
@@ -115,7 +116,7 @@ const changes = [
 </Base>
 
 <script>
-  // The desk plays once: the pieces land one by one, each followed by its mark and correction slip.
+  // The desk plays once: the pieces land one by one, each followed by its mark and the right version.
   // Without the script (or with reduced motion) everything is simply shown.
   const desk = document.querySelector('.desk');
   if (desk && 'IntersectionObserver' in window) {
@@ -135,66 +136,63 @@ const changes = [
   .mk-intro{padding-bottom:96px}
   .drift-title{font:500 clamp(24px,2.3vw,32px)/1.3 var(--mk-font);letter-spacing:-.015em;color:var(--mk-text);margin:120px 0 0;max-width:860px}
   .drift-title span{color:var(--mk-muted)}
-  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;list-style:none;margin:56px 0 0;padding:0;position:relative;height:660px}
-  .piece-wrap{position:absolute;margin:0}
-  .piece{position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:visible}
-  .pw--deck{left:0;top:30px;width:46%}
-  .pw--banner{left:30%;top:430px;width:38%}
-  .pw--ad{left:51%;top:0;width:21%}
-  .pw--email{left:77%;top:60px;width:23%}
-  /* the reviewer's marks */
-  .mark{outline:2px solid var(--mark);outline-offset:5px}
-  .mark--in{outline-offset:-10px}
-  .squig{text-decoration:underline wavy var(--mark);text-decoration-thickness:2px;text-underline-offset:8px}
-  .cap{margin:0 0 12px;font:400 15px/1.3 var(--mk-font);color:var(--mk-muted)}
+  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 56px;max-width:1040px}
+  .piece-wrap{margin:0}
+  .cap{margin:0 0 14px;font:400 15px/1.3 var(--mk-font);color:var(--mk-muted)}
   .cap b{font-weight:500;color:var(--mk-text);margin-right:6px}
-  /* the correction slip pinned to each piece: the right version beside the wrong one */
-  .fix{position:absolute;z-index:2;background:#fff;padding:0 14px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:6px}
-  .fix-err{display:flex;align-items:center;gap:6px;margin:0 -14px 6px;padding:7px 12px 7px 8px;background:var(--mark);color:#fff;font:500 13px/1 var(--mk-font);white-space:nowrap}
-  .fix-x{width:14px;height:14px;flex:none}
-  .fix-k{font:500 11px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:#77777E}
-  .fix .yb-logo{font-size:20px}
-  .fix-font{font:400 26px/1 var(--mk-display);color:var(--ink)}
-  .fix-voice{font:400 20px/1.1 var(--mk-display);color:var(--ink);white-space:nowrap}
-  .fix--deck{left:44%;top:6%;transform:rotate(3deg)}
-  .fix--email{right:-14px;top:30%;transform:rotate(4deg)}
-  .fix--banner{right:-18px;bottom:-30px;transform:rotate(-3deg)}
-  .fix--ad{right:-26px;top:14%;transform:rotate(-4deg);padding-bottom:10px}
-  .chips{display:flex}
-  .chipc{width:62px;height:72px;display:flex;align-items:flex-end;padding:6px}
-  .chipc i{font:500 10px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  .piece{position:relative;aspect-ratio:3/2;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:7% 8%;display:flex;flex-direction:column}
+  /* the reviewer's marks: a coral outline with the problem named on a tab, like a selection in a design tool */
+  .mark{position:relative;outline:2px solid var(--mark);outline-offset:5px}
+  .mark--in{position:absolute;inset:14px;outline-offset:0}
+  .squig{position:relative;text-decoration:underline wavy var(--mark);text-decoration-thickness:2px;text-underline-offset:8px}
+  .tag{position:absolute;left:-7px;bottom:calc(100% + 7px);display:flex;align-items:center;gap:6px;padding:6px 10px 6px 7px;background:var(--mark);color:#fff;font:500 13px/1 var(--mk-font);font-style:normal;letter-spacing:0;white-space:nowrap;transform-origin:0 100%}
+  .mark--in .tag{left:-2px;bottom:100%}
+  .squig .tag{left:0;bottom:calc(100% + 8px)}
+  .tag-x{width:13px;height:13px;flex:none}
+  /* the right version, written under each piece */
+  .should{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:22px 0 0;min-height:32px}
+  .should-k{font:500 12px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:var(--mk-muted)}
+  .should .yb-logo{color:#fff;font-size:24px}
+  .should-font{font:400 24px/1 var(--mk-display);color:#fff}
+  .sw{width:28px;height:28px}
+  .sw-l{font:400 15px/1 var(--mk-font);color:var(--mk-text);margin-left:-4px}
+  .sw--off{margin-left:10px}
+  .sw--off+.sw-l{color:var(--mk-muted);text-decoration:line-through}
   /* YourBrand: its wordmark and the four pieces */
-  .yb-logo{font:400 22px/1 var(--mk-display);color:var(--ink);display:inline-block;align-self:flex-start}
-  .deck .yb-logo{transform:scale(1.5,.6);transform-origin:0 50%}
+  .yb-logo{font:400 22px/1 var(--mk-display);color:var(--ink);display:inline-block}
+  .mark--logo{align-self:flex-start}
+  .deck .yb-logo{display:block;transform:scale(1.5,.6);transform-origin:0 50%;width:max-content;margin-right:62px}
   .yb-logo--sm{font-size:15px;color:#fff}
-  .deck{aspect-ratio:16/9;background:var(--sand);padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between}
-  .deck-h{font:400 clamp(30px,3.6vw,52px)/.95 var(--mk-display);color:var(--ink);margin:0}
+  .deck{background:var(--sand);justify-content:space-between}
+  .deck-h{font:400 clamp(30px,3.4vw,50px)/.95 var(--mk-display);color:var(--ink);margin:0}
   .deck-f{font:500 13px/1 var(--mk-font);color:var(--ink);opacity:.6;margin:0}
-  .ad{aspect-ratio:4/5;background:#5BBF9C;padding:12% 11%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .ad{background:#5BBF9C;justify-content:flex-end;gap:10px}
   .ad-k{font:500 13px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0}
-  .ad-h{font:400 clamp(24px,2.4vw,34px)/.95 var(--mk-display);color:var(--ink);margin:0}
+  .ad-h{font:400 clamp(28px,3vw,44px)/.95 var(--mk-display);color:var(--ink);margin:0}
   .ad-b{align-self:flex-start;margin-top:8px;background:var(--ink);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
-  .email{background:#fff}
-  .email-top{background:var(--ink);padding:14px 16px}
-  .email-body{padding:22px 18px 24px;display:flex;flex-direction:column;gap:8px}
-  .email-h{font:400 clamp(26px,2.4vw,34px)/1.1 Georgia,"Times New Roman",serif;color:var(--ink);margin:0 0 10px;align-self:flex-start}
-  .ln{display:block;height:7px;background:#E6E3DC;border-radius:2px}
+  .email{background:#fff;padding:0}
+  .email-top{background:var(--ink);padding:14px 8%}
+  .email-body{flex:1;padding:12% 8% 7%;display:flex;flex-direction:column;gap:10px}
+  .email-h{font:400 clamp(30px,3vw,44px)/1.1 Georgia,"Times New Roman",serif;color:var(--ink);margin:0 0 10px;align-self:flex-start}
+  .ln{display:block;height:8px;background:#E6E3DC;border-radius:2px}
   .ln--s{width:60%}
-  .email-b{align-self:flex-start;margin-top:12px;background:var(--teal);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
-  .banner{aspect-ratio:3/1;background:var(--ink);padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:20px}
-  .banner-h{font:italic 400 clamp(20px,2vw,28px)/1.2 Georgia,"Times New Roman",serif;color:#fff;margin:0}
-  .banner-f{font:400 15px/1 var(--mk-display);color:var(--teal);margin:0}
-  /* when it scrolls into view: each piece lands, then its mark and correction slip appear (only when scripted and motion is welcome) */
+  .email-b{align-self:flex-start;margin-top:auto;background:var(--teal);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
+  .banner{background:var(--ink);justify-content:center;gap:22px}
+  .banner-h{font:italic 400 clamp(24px,2.4vw,34px)/1.2 Georgia,"Times New Roman",serif;color:#fff;margin:0}
+  .banner-f{font:400 16px/1 var(--mk-display);color:var(--teal);margin:0}
+  /* when it scrolls into view: each piece lands, then its mark, then the right version (only when scripted and motion is welcome) */
   @media (prefers-reduced-motion: no-preference){
     /* hidden at once (no transition), then each part eases in with its own delay */
     .desk.js-anim .piece-wrap{opacity:0;translate:0 24px}
     .desk.js-anim .mark{outline-color:transparent}
     .desk.js-anim .squig{text-decoration-color:transparent}
-    .desk.js-anim .fix{opacity:0;scale:.85}
-    .desk.js-anim.is-on .fix{opacity:1;scale:1;transition:opacity .3s,scale .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * .9s + .6s)}
+    .desk.js-anim .tag{opacity:0;scale:.8}
+    .desk.js-anim .should{opacity:0;translate:0 8px}
     .desk.js-anim.is-on .piece-wrap{opacity:1;translate:0 0;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .9s)}
     .desk.js-anim.is-on .mark{outline-color:var(--mark);transition:outline-color .3s calc(var(--i) * .9s + .55s)}
     .desk.js-anim.is-on .squig{text-decoration-color:var(--mark);transition:text-decoration-color .3s calc(var(--i) * .9s + .55s)}
+    .desk.js-anim.is-on .tag{opacity:1;scale:1;transition:opacity .25s,scale .4s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * .9s + .7s)}
+    .desk.js-anim.is-on .should{opacity:1;translate:0 0;transition:opacity .4s,translate .4s;transition-delay:calc(var(--i) * .9s + 1s)}
   }
 
   /* How to start: three short numbered steps in a row */
@@ -203,19 +201,8 @@ const changes = [
   .first-n{display:block;font:400 28px/1 var(--mk-display);color:var(--mk-gold);margin-bottom:14px}
   .first p{font:400 17px/1.5 var(--mk-font);color:var(--mk-body);margin:0}
   @media (max-width: 900px){
-    .desk{height:auto;display:grid;gap:48px;margin-top:40px}
-    .piece-wrap{position:static}
-    .pw--deck,.pw--banner{width:100%}
-    .pw--ad{width:62%;margin-left:8%}
-    .pw--email{width:70%;margin-left:auto}
-    .pw--email{order:3}.pw--banner{order:4}
-    .fix--deck{left:auto;right:-6px;top:auto;bottom:-26px}
-    .fix--email{right:-8px}
-    .fix--banner{right:-6px}
-    .fix--ad{right:-48px}
-    .fix-err{font-size:12px}
-    .fix-font{font-size:20px}.fix-voice{font-size:16px}
-    .chipc{width:48px;height:56px}
+    .desk{grid-template-columns:1fr;gap:64px;margin-top:48px}
+    .tag{font-size:12px}
   }
   @media (max-width: 600px){
     .drift-title{margin-top:72px}
