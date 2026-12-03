@@ -6,13 +6,21 @@ import ContactForm from '../components/ContactForm.astro';
 import Footer from '../components/Footer.astro';
 
 // The opening explanation, shown rather than told: four things different teams made with AI for the
-// made-up YourBrand (ink, teal and sand), laid out like work on a desk, each with what slipped marked
-// in coral. They are drawn in CSS below and land one after another when the row scrolls into view.
+// made-up YourBrand (ink, teal and sand), in one row, each with what slipped marked in coral and the
+// right version on a pinned slip. They are drawn in CSS below and land one after another when the row scrolls into view.
 
 const steps = [
   'Book a brand check.',
   'We show you where AI is pulling your brand off course.',
   'We talk through how your company uses AI and suggest what would help most.',
+];
+
+// Small two-cell marks in Marketann's own warm colours (gold, amber, yellow), rounder than Quadrado's
+const G = '#F6C443', A = '#F09C3C', Y = '#FFD866';
+const marks = [
+  `<circle cx="14" cy="14" r="14" fill="${A}"/><rect x="28" y="0" width="28" height="28" fill="${G}"/>`,
+  `<path d="M0 28A28 28 0 0 1 28 0V28Z" fill="${G}"/><circle cx="42" cy="14" r="14" fill="${A}"/>`,
+  `<rect x="0" y="0" width="28" height="28" fill="${Y}"/><path d="M28 0A28 28 0 0 1 56 28H28Z" fill="${A}"/>`,
 ];
 
 const changes = [
@@ -84,8 +92,9 @@ const changes = [
       <div class="mk-wrap">
         <h2 class="mk-h2" id="changes-title">What your company gets</h2>
         <ul class="changes">
-          {changes.map((c) => (
+          {changes.map((c, i) => (
             <li>
+              <svg class="chg-mark" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" set:html={marks[i]} />
               <h3>{c.title}</h3>
               <p>{c.body}</p>
             </li>
@@ -220,17 +229,20 @@ const changes = [
     .drift-title{margin-top:72px}
     .first{grid-template-columns:1fr;gap:20px;margin-top:36px}
   }
-  /* the same grey cards as the Quadrado section on the homepage, text only */
-  .changes{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .changes li{background:#F2F2F3;border-radius:24px;corner-shape:squircle;padding:32px 28px 36px}
-  .changes h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 12px;color:var(--mk-text)}
-  .changes p{font:400 16px/1.55 var(--mk-font);color:var(--mk-body);margin:0}
+    /* three rows divided by thin lines: Marketann's mark and the heading on the left, the line on the right */
+  .changes{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(0,0,0,.14)}
+  .changes li{display:grid;grid-template-columns:56px minmax(0,5fr) minmax(0,6fr);column-gap:24px;align-items:center;padding:36px 0;border-bottom:1px solid rgba(0,0,0,.14)}
+  .chg-mark{display:block}
+  .changes h3{font:500 clamp(26px,2.4vw,34px)/1.15 var(--mk-font);letter-spacing:-.02em;margin:0;color:var(--mk-text)}
+  .changes p{font:400 18px/1.55 var(--mk-font);color:var(--mk-body);margin:0;max-width:520px}
   .cred a{color:var(--mk-text);text-underline-offset:4px;white-space:nowrap}
   .cred a:hover{color:var(--mk-body)}
   .cred{font:500 clamp(20px,1.7vw,24px)/1.35 var(--mk-font);letter-spacing:-.01em;color:var(--mk-text);margin:56px 0 0;max-width:620px}
   .starts-btn{margin-top:40px}
   @media (max-width: 900px){
-    .changes{grid-template-columns:1fr;margin-top:40px;gap:16px}
+    .changes{margin-top:40px}
+    .changes li{grid-template-columns:56px 1fr;row-gap:12px;padding:28px 0}
+    .changes p{grid-column:2;font-size:17px}
     .cred a{color:var(--mk-text);text-underline-offset:4px;white-space:nowrap}
   .cred a:hover{color:var(--mk-body)}
   .cred{margin-top:40px}
