@@ -39,7 +39,8 @@ import Footer from '../components/Footer.astro';
             <img class="photo" src="/images/paru.jpg" alt="Paru Tanna" width="600" height="600" loading="lazy" decoding="async" />
             <div>
               <h3>Paru Tanna</h3>
-              <p>Paru Tanna is Marketann’s CEO. She works in AI, close to the people building it, and has spent her career in product marketing and go-to-market at tech companies.</p>
+              <p class="role">CEO and founder</p>
+              <p>She works in AI, close to the people building it, and has spent her career in product marketing and go-to-market at tech companies.</p>
               <a class="ext" href="https://www.linkedin.com/in/paru-tanna-64457b62/" rel="noopener">Paru on LinkedIn</a>
             </div>
           </div>
@@ -76,8 +77,9 @@ import Footer from '../components/Footer.astro';
   .ext::after{content:" ↗";text-decoration:none}
   .ext:hover{color:var(--mk-body)}
   .follow-link{margin-top:18px}
-  .person h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 10px;color:var(--mk-text)}
+  .person h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 8px;color:var(--mk-text)}
   .person p{font:400 16px/1.55 var(--mk-font);color:var(--mk-body);margin:0}
+  .person .role{font:500 14px/1.4 var(--mk-font);letter-spacing:.06em;text-transform:uppercase;color:var(--mk-text);margin:0 0 12px}
   /* the two light sections run on as one panel */
   .follow{padding-top:0}
   @media (max-width: 900px){

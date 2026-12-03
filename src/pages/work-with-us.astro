@@ -5,6 +5,22 @@ import WorkPoints from '../components/WorkPoints.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Footer from '../components/Footer.astro';
 
+// The opening explanation, shown rather than told: four things different teams made with AI, each
+// close to the (made-up) YourBrand but not exactly it, with what slipped. The mini artefacts are
+// drawn in CSS below.
+const drift = [
+  { team: 'Sales', thing: 'Pitch deck', slip: 'Logo stretched', kind: 'logo' },
+  { team: 'HR', thing: 'Job advert', slip: 'Colour nearly right', kind: 'colour' },
+  { team: 'Product', thing: 'Launch email', slip: 'Wrong font', kind: 'font' },
+  { team: 'Events', thing: 'Banner', slip: 'Doesn’t sound like you', kind: 'voice' },
+];
+
+const steps = [
+  'Book a brand check.',
+  'We show you where AI is pulling your brand off course.',
+  'We talk through how your company uses AI and suggest what would help most.',
+];
+
 const changes = [
   { title: 'Time back', body: 'Marketing stops being the brand police and gets back to the work it’s there for.' },
   { title: 'Confidence', body: 'You can give everyone AI and trust what they create with it.' },
@@ -20,7 +36,21 @@ const changes = [
   <main id="top">
     <div class="mk-wrap mk-intro">
       <h1>We help companies use AI everywhere and still look like themselves</h1>
-      <p class="mk-lead">Marketing isn’t the only team creating with AI any more. Even when the tools have your brand loaded, they fill the gaps with guesses, so the work comes out close to your brand rather than exactly it.</p>
+      <p class="drift-line">Every team makes things with AI now. It gets close to your brand, not exactly it.</p>
+      <ul class="drift" aria-label="What AI made for each team">
+        {drift.map((d) => (
+          <li class={`drift-card drift--${d.kind}`}>
+            <div class="art" aria-hidden="true">
+              {d.kind === 'logo' && <span class="art-logo">YourBrand</span>}
+              {d.kind === 'colour' && (<><span class="chip chip--yours"><i>Yours</i></span><span class="chip chip--ai"><i>AI’s</i></span></>)}
+              {d.kind === 'font' && (<><span class="art-good">Big news</span><span class="art-bad">Big news</span></>)}
+              {d.kind === 'voice' && <span class="art-voice">Unlock synergy at scale!</span>}
+            </div>
+            <p class="drift-meta"><b>{d.team}</b> {d.thing}</p>
+            <p class="drift-slip">{d.slip}</p>
+          </li>
+        ))}
+      </ul>
     </div>
 
     <section class="mk-section" aria-labelledby="together-title">
@@ -32,8 +62,7 @@ const changes = [
 
     <section class="mk-section mk-section--light" aria-labelledby="changes-title">
       <div class="mk-wrap">
-        <h2 class="mk-h2" id="changes-title">What changes</h2>
-        <p class="mk-lead">AI is already part of how every company creates. The companies that stand out over the next few years will be the ones using it everywhere and still looking like themselves.</p>
+        <h2 class="mk-h2" id="changes-title">What your company gets</h2>
         <ul class="changes">
           {changes.map((c) => (
             <li>
@@ -48,8 +77,12 @@ const changes = [
 
     <section class="mk-section" aria-labelledby="starts-title">
       <div class="mk-wrap">
-        <h2 class="mk-h2" id="starts-title">How it starts</h2>
-        <p class="mk-lead">It starts with a brand check: we look at where AI is pulling your brand off course, then talk through how your company uses AI today. From there, we’ll suggest what would help most.</p>
+        <h2 class="mk-h2" id="starts-title">Start with a free brand check</h2>
+        <ol class="first">
+          {steps.map((t, i) => (
+            <li><span class="first-n" aria-hidden="true">{i + 1}</span><p>{t}</p></li>
+          ))}
+        </ol>
         <a class="mk-btn starts-btn" href="#contact">Book a brand check</a>
       </div>
     </section>
@@ -62,6 +95,47 @@ const changes = [
 </Base>
 
 <style>
+  /* Opening: one short line, then four little things AI made, each with what slipped */
+  .mk-intro{padding-bottom:96px}
+  .drift-line{font:400 clamp(18px,1.6vw,22px)/1.45 var(--mk-font);color:var(--mk-body);margin:0;max-width:620px}
+  .drift{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .drift-card{background:#18181B;border-radius:24px;corner-shape:squircle;padding:16px 16px 22px}
+  .art{position:relative;aspect-ratio:16/10;border-radius:14px;background:#EDEBE6;color:#0B0B0C;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;margin-bottom:18px}
+  .drift-meta{font:400 15px/1.4 var(--mk-font);color:var(--mk-body);margin:0 4px 6px}
+  .drift-meta b{font-weight:700;color:var(--mk-text);margin-right:4px}
+  .drift-slip{display:inline-flex;align-items:center;gap:8px;margin:0 4px;font:700 13px/1 var(--mk-font);letter-spacing:.04em;text-transform:uppercase;color:var(--mk-gold)}
+  .drift-slip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mk-coral, #F2603F)}
+  /* Sales: the wordmark squashed */
+  .art-logo{font:400 clamp(22px,2.2vw,30px)/1 var(--mk-display);display:inline-block;transform:scale(1.45,.62)}
+  /* HR: two chips that are nearly the same yellow */
+  .drift--colour .art{gap:0;align-items:stretch}
+  .chip{flex:1;display:flex;align-items:flex-end;padding:10px 12px}
+  .chip i{font:700 11px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#0B0B0C;opacity:.7}
+  .chip--yours{background:#F6C443}
+  .chip--ai{background:#E2C25A}
+  /* Product: the heading in the brand font, then the same heading in a stand-in serif, crossed through */
+  .drift--font .art{flex-direction:column;gap:2px}
+  .art-good{font:400 clamp(22px,2vw,28px)/1 var(--mk-display)}
+  .art-bad{font:400 clamp(22px,2vw,28px)/1.1 Georgia,"Times New Roman",serif;color:#6E6E76}
+  /* Events: generic AI copy */
+  .art-voice{font:italic 400 clamp(15px,1.3vw,18px)/1.25 Georgia,"Times New Roman",serif;text-align:center;padding:0 16px;color:#46464C}
+
+  /* How to start: three short numbered steps in a row */
+  .first{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:1000px}
+  .first li{border-top:1px solid var(--mk-line);padding-top:20px}
+  .first-n{display:block;font:400 28px/1 var(--mk-display);color:var(--mk-gold);margin-bottom:14px}
+  .first p{font:400 17px/1.5 var(--mk-font);color:var(--mk-body);margin:0}
+  @media (max-width: 1100px){
+    .drift{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width: 600px){
+    .drift{gap:12px;margin-top:36px}
+    .drift-card{padding:10px 10px 16px;border-radius:18px}
+    .art{border-radius:10px;margin-bottom:12px}
+    .drift-meta{font-size:13px}
+    .drift-slip{font-size:11px;gap:6px}
+    .first{grid-template-columns:1fr;gap:20px;margin-top:36px}
+  }
   /* the same grey cards as the Quadrado section on the homepage, text only */
   .changes{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .changes li{background:#F2F2F3;border-radius:24px;corner-shape:squircle;padding:32px 28px 36px}
