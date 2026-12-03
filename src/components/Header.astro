@@ -26,8 +26,7 @@ const refractionMap = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http
     <nav class="mk-nav" aria-label="Main">
       <a class="mk-link" href="/work-with-us" aria-current={path === '/work-with-us' ? 'page' : undefined}>Work with us</a>
       <a class="mk-link" href={`${home}#quadrado`}>Quadrado</a>
-      {/* TODO(Paru): add the About link here once the About page can go live:
-          <a class="mk-link" href="/about" aria-current={path === '/about' ? 'page' : undefined}>About</a> */}
+      <a class="mk-link" href="/about" aria-current={path === '/about' ? 'page' : undefined}>About</a>
       <a class="mk-contact" href={hasContact ? '#contact' : '/#contact'}>Contact</a>
     </nav>
   </div>

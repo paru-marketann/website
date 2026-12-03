@@ -1,8 +1,6 @@
 ---
-// TODO(Paru): this page is built but not live yet. It isn't linked from the nav or footer and is kept
-// out of search results (noindex). To launch it: remove `noindex` below, add the About links in
-// Header.astro and Footer.astro, and add the "More about us" link on the Work with us page
-// (each spot has a TODO comment).
+// About: why Marketann exists, where it's heading, who's behind it, and DeepTechDiary.
+// Linked from the nav, the footer and the Work with us page.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -11,7 +9,6 @@ import Footer from '../components/Footer.astro';
 <Base
   title="About | Marketann"
   description="Helping brands stay recognisable as AI makes more of what we see."
-  noindex
 >
   <Header />
   <main id="top">
@@ -39,12 +36,11 @@ import Footer from '../components/Footer.astro';
         <div class="who">
           <p class="mk-lead">We’re a team of brand, design and AI people.</p>
           <div class="person">
-            {/* TODO(Paru): replace this placeholder with a photo of Paru (e.g. public/images/paru.jpg) */}
-            <div class="photo" role="img" aria-label="Photo of Paru Tanna to come">Photo to come</div>
+            <img class="photo" src="/images/paru.jpg" alt="Paru Tanna" width="600" height="600" loading="lazy" decoding="async" />
             <div>
               <h3>Paru Tanna</h3>
               <p>Paru Tanna is Marketann’s CEO. She works in AI, close to the people building it, and has spent her career in product marketing and go-to-market at tech companies.</p>
-              {/* TODO(Paru): add her LinkedIn link: <a href="https://www.linkedin.com/in/…">LinkedIn</a> */}
+              <a class="ext" href="https://www.linkedin.com/in/paru-tanna-64457b62/" rel="noopener">Paru on LinkedIn</a>
             </div>
           </div>
         </div>
@@ -56,7 +52,7 @@ import Footer from '../components/Footer.astro';
         <h2 class="mk-h2" id="follow">Follow along</h2>
         <div>
           <p class="mk-lead">Paru also runs DeepTechDiary, where she talks about AI honestly and brings people along with her.</p>
-          {/* TODO(Paru): add the DeepTechDiary Instagram and TikTok links here */}
+          <a class="ext follow-link" href="https://www.instagram.com/deeptechdiary" rel="noopener">DeepTechDiary on Instagram</a>
           <div class="mk-btns">
             <a class="mk-btn" href="/#brand-check">Get my brand check</a>
             <a class="mk-btn mk-btn--ghost" href="/#beta">Try Quadrado on my brand</a>
@@ -74,8 +70,12 @@ import Footer from '../components/Footer.astro';
   .about-row .mk-h2{margin:0}
   .who{display:grid;gap:40px}
   .person{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:start}
-  .photo{aspect-ratio:1;border-radius:24px;corner-shape:squircle;background:#F2F2F3;display:grid;place-items:center;
-    font:500 13px var(--mk-font);color:var(--mk-muted);border:1.5px dashed var(--mk-line)}
+  .photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;corner-shape:squircle;background:#E6E3DD}
+  /* plain text links with an arrow, in the body copy's colour */
+  .ext{display:inline-block;margin-top:14px;font:500 16px/1.4 var(--mk-font);color:var(--mk-text);text-underline-offset:4px}
+  .ext::after{content:" ↗";text-decoration:none}
+  .ext:hover{color:var(--mk-body)}
+  .follow-link{margin-top:18px}
   .person h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 10px;color:var(--mk-text)}
   .person p{font:400 16px/1.55 var(--mk-font);color:var(--mk-body);margin:0}
   /* the two light sections run on as one panel */
