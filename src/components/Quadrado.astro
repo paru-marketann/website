@@ -4,22 +4,18 @@
 // than shadows, the colour wordmark and the "Few, wide" shape pattern from public/quadrado/.
 // The tokens below re-point the shared colour variables, so anything inside picks them up.
 import WaitlistForm from './WaitlistForm.astro';
-import StepAnimation from './StepAnimation.astro';
 import CreateMarquee from './CreateMarquee.astro';
 
 const steps = [
   {
-    anim: 'build',
     title: 'Confidence',
     body: 'Everything Quadrado makes comes from your own brand book, so you know it looks like you and nobody else.',
   },
   {
-    anim: 'create',
     title: 'Time back',
     body: 'Your brand is built in from the start, so you spend much less time going round in circles with AI to get something right.',
   },
   {
-    anim: 'change',
     title: 'Ownership',
     body: 'AI does more of the making, and you’re still the one who owns your brand and decides where it goes.',
   },
@@ -78,7 +74,6 @@ const benefits = [
     <ol class="steps">
       {steps.map((step, i) => (
         <li class="step">
-          <StepAnimation kind={step.anim} />
           <div class="step-text">
             <h3>{step.title}</h3>
             <p>{step.body}</p>
@@ -209,11 +204,5 @@ const benefits = [
     .create{margin-top:96px;grid-template-columns:1fr;gap:40px}
     .benefits{padding-top:0;gap:24px}
     .create h3{font-size:clamp(34px,6vw,46px)}
-  }
-  /* tablets: step cards lie sideways (animation left, text right) rather than stacking huge */
-  @media (min-width: 601px) and (max-width: 900px){
-    .steps{gap:16px}
-    .step{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
-    .step-text{padding:20px 28px}
   }
 </style>
