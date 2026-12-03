@@ -36,18 +36,18 @@ const changes = [
   <main id="top">
     <div class="mk-wrap mk-intro">
       <h1>We help companies use AI everywhere and still look like themselves</h1>
-      <p class="drift-line">Every team makes things with AI now. It gets close to your brand, not exactly it.</p>
-      <ul class="drift" aria-label="What AI made for each team">
+      <h2 class="drift-title">Every team makes things with AI now. <span>It gets close to your brand, but not exactly.</span></h2>
+      <ul class="drift" aria-label="What AI made for each team, and what it got wrong">
         {drift.map((d) => (
-          <li class={`drift-card drift--${d.kind}`}>
+          <li class={`drift-item drift--${d.kind}`}>
+            <p class="drift-meta"><b>{d.team}</b> {d.thing}</p>
             <div class="art" aria-hidden="true">
-              {d.kind === 'logo' && <span class="art-logo">YourBrand</span>}
-              {d.kind === 'colour' && (<><span class="chip chip--yours"><i>Yours</i></span><span class="chip chip--ai"><i>AI’s</i></span></>)}
-              {d.kind === 'font' && (<><span class="art-good">Big news</span><span class="art-bad">Big news</span></>)}
+              {d.kind === 'logo' && <span class="art-logo"><span class="art-mark">YourBrand</span></span>}
+              {d.kind === 'colour' && (<><span class="chip chip--yours"><i>Yours</i></span><span class="chip chip--ai art-mark"><i>AI’s</i></span></>)}
+              {d.kind === 'font' && (<><span class="art-good">Big news</span><span class="art-bad art-mark">Big news</span></>)}
               {d.kind === 'voice' && <span class="art-voice">Unlock synergy at scale!</span>}
             </div>
-            <p class="drift-meta"><b>{d.team}</b> {d.thing}</p>
-            <p class="drift-slip">{d.slip}</p>
+            <p class="drift-slip"><span class="drift-x" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="square"/></svg></span>{d.slip}</p>
           </li>
         ))}
       </ul>
@@ -95,30 +95,34 @@ const changes = [
 </Base>
 
 <style>
-  /* Opening: one short line, then four little things AI made, each with what slipped */
+  /* Opening: the headline on its own, then a titled row of four things AI made, each marked up like a proof */
   .mk-intro{padding-bottom:96px}
-  .drift-line{font:400 clamp(18px,1.6vw,22px)/1.45 var(--mk-font);color:var(--mk-body);margin:0;max-width:620px}
-  .drift{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-  .drift-card{background:#18181B;border-radius:24px;corner-shape:squircle;padding:16px 16px 22px}
-  .art{position:relative;aspect-ratio:16/10;border-radius:14px;background:#EDEBE6;color:#0B0B0C;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;margin-bottom:18px}
-  .drift-meta{font:400 15px/1.4 var(--mk-font);color:var(--mk-body);margin:0 4px 6px}
-  .drift-meta b{font-weight:700;color:var(--mk-text);margin-right:4px}
-  .drift-slip{display:inline-flex;align-items:center;gap:8px;margin:0 4px;font:700 13px/1 var(--mk-font);letter-spacing:.04em;text-transform:uppercase;color:var(--mk-gold)}
-  .drift-slip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mk-coral, #F2603F)}
+  .drift-title{font:500 clamp(24px,2.3vw,32px)/1.3 var(--mk-font);letter-spacing:-.015em;color:var(--mk-text);margin:120px 0 0;max-width:860px}
+  .drift-title span{color:var(--mk-muted)}
+  .drift{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  .drift-meta{font:400 15px/1.4 var(--mk-font);color:var(--mk-muted);margin:0 0 12px}
+  .drift-meta b{font-weight:500;color:var(--mk-text);margin-right:6px}
+  .art{position:relative;aspect-ratio:16/10;border-radius:6px;background:#EDEBE6;color:#0B0B0C;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+  /* the reviewer's mark: a coral frame round whatever slipped */
+  .art-mark{outline:2px solid #F2603F;outline-offset:6px}
+  .drift-slip{display:flex;align-items:center;gap:10px;margin:16px 0 0;font:500 16px/1.3 var(--mk-font);color:var(--mk-text)}
+  .drift-x{flex:none;width:20px;height:20px;background:#F2603F;display:grid;place-items:center}
+  .drift-x svg{width:20px;height:20px;display:block}
   /* Sales: the wordmark squashed */
   .art-logo{font:400 clamp(22px,2.2vw,30px)/1 var(--mk-display);display:inline-block;transform:scale(1.45,.62)}
-  /* HR: two chips that are nearly the same yellow */
+  .art-logo .art-mark{outline-offset:10px;outline-width:3px}
+  /* HR: two chips that are nearly the same yellow; the frame sits inside the AI one */
   .drift--colour .art{gap:0;align-items:stretch}
   .chip{flex:1;display:flex;align-items:flex-end;padding:10px 12px}
   .chip i{font:700 11px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#0B0B0C;opacity:.7}
   .chip--yours{background:#F6C443}
-  .chip--ai{background:#E2C25A}
-  /* Product: the heading in the brand font, then the same heading in a stand-in serif, crossed through */
-  .drift--font .art{flex-direction:column;gap:2px}
+  .chip--ai{background:#E2C25A;outline-offset:-8px}
+  /* Product: the heading in the brand font, then the same heading in a stand-in serif, framed */
+  .drift--font .art{flex-direction:column;gap:14px}
   .art-good{font:400 clamp(22px,2vw,28px)/1 var(--mk-display)}
-  .art-bad{font:400 clamp(22px,2vw,28px)/1.1 Georgia,"Times New Roman",serif;color:#6E6E76}
-  /* Events: generic AI copy */
-  .art-voice{font:italic 400 clamp(15px,1.3vw,18px)/1.25 Georgia,"Times New Roman",serif;text-align:center;padding:0 16px;color:#46464C}
+  .art-bad{font:400 clamp(22px,2vw,28px)/1.1 Georgia,"Times New Roman",serif;color:#46464C;padding:0 4px}
+  /* Events: generic AI copy, underlined the way a spellchecker would */
+  .art-voice{font:italic 400 clamp(15px,1.3vw,18px)/1.4 Georgia,"Times New Roman",serif;text-align:center;padding:0 16px;color:#46464C;text-decoration:underline wavy #F2603F;text-decoration-thickness:2px;text-underline-offset:6px}
 
   /* How to start: three short numbered steps in a row */
   .first{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:1000px}
@@ -129,11 +133,14 @@ const changes = [
     .drift{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width: 600px){
-    .drift{gap:12px;margin-top:36px}
-    .drift-card{padding:10px 10px 16px;border-radius:18px}
-    .art{border-radius:10px;margin-bottom:12px}
-    .drift-meta{font-size:13px}
-    .drift-slip{font-size:11px;gap:6px}
+    .drift-title{margin-top:72px}
+    .drift{gap:28px 16px;margin-top:28px}
+    .drift-meta{font-size:13px;margin-bottom:8px}
+    .drift-slip{font-size:14px;gap:8px;margin-top:12px}
+    .drift-x,.drift-x svg{width:16px;height:16px}
+    .art-logo{font-size:15px}
+    .art-logo .art-mark{outline-offset:6px;outline-width:2px}
+    .art-voice{font-size:14px;line-height:2;padding:0 10px;text-underline-offset:4px}
     .first{grid-template-columns:1fr;gap:20px;margin-top:36px}
   }
   /* the same grey cards as the Quadrado section on the homepage, text only */
