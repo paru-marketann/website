@@ -5,15 +5,9 @@ import WorkPoints from '../components/WorkPoints.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Footer from '../components/Footer.astro';
 
-// The opening explanation, shown rather than told: four things different teams made with AI, each
-// close to the (made-up) YourBrand but not exactly it, with what slipped. The mini artefacts are
-// drawn in CSS below.
-const drift = [
-  { team: 'Sales', thing: 'Pitch deck', slip: 'Logo stretched', kind: 'logo' },
-  { team: 'HR', thing: 'Job advert', slip: 'Colour nearly right', kind: 'colour' },
-  { team: 'Product', thing: 'Launch email', slip: 'Wrong font', kind: 'font' },
-  { team: 'Events', thing: 'Banner', slip: 'Doesn’t sound like you', kind: 'voice' },
-];
+// The opening explanation, shown rather than told: four things different teams made with AI for the
+// made-up YourBrand (ink, teal and sand), laid out like work on a desk, each with what slipped marked
+// in coral. They are drawn in CSS below and land one after another when the row scrolls into view.
 
 const steps = [
   'Book a brand check.',
@@ -37,21 +31,41 @@ const changes = [
     <div class="mk-wrap mk-intro">
       <h1>We help companies use AI everywhere and still look like themselves</h1>
       <h2 class="drift-title">Every team makes things with AI now. <span>It gets close to your brand, but not exactly.</span></h2>
-      <ul class="drift" aria-label="What AI made for each team, and what it got wrong">
-        {drift.map((d) => (
-          <li class={`drift-item drift--${d.kind}`}>
-            <p class="drift-meta"><b>{d.team}</b> {d.thing}</p>
-            <div class="art-wrap">
-            <div class="art" aria-hidden="true">
-              {d.kind === 'logo' && <span class="art-logo"><span class="art-mark">YourBrand</span></span>}
-              {d.kind === 'colour' && (<><span class="chip chip--yours"><i>Yours</i></span><span class="chip chip--ai art-mark"><i>AI’s</i></span></>)}
-              {d.kind === 'font' && (<><span class="art-good">Big news</span><span class="art-bad art-mark">Big news</span></>)}
-              {d.kind === 'voice' && <span class="art-voice">Unlock synergy at scale!</span>}
+      <ul class="desk" aria-label="Four things teams made with AI, each with what it got wrong">
+        <li class="piece-wrap pw--deck" style="--i:0">
+          <div class="piece deck" aria-hidden="true">
+            <span class="yb-logo mark">YourBrand</span>
+            <p class="deck-h">Plan less.<br>Ship more.</p>
+            <p class="deck-f">Q3 sales review</p>
+          </div>
+          <p class="note"><b>Logo stretched</b><span>Sales · Pitch deck</span></p>
+        </li>
+        <li class="piece-wrap pw--ad" style="--i:1">
+          <div class="piece ad mark mark--in" aria-hidden="true">
+            <p class="ad-k">We’re hiring</p>
+            <p class="ad-h">Senior designer</p>
+            <span class="ad-b">Apply now</span>
+          </div>
+          <p class="note"><b><i class="sw" style="background:#1FA39A" title="Yours"></i><i class="sw" style="background:#4DB59A" title="AI’s"></i>Colour nearly right</b><span>HR · Job advert</span></p>
+        </li>
+        <li class="piece-wrap pw--email" style="--i:2">
+          <div class="piece email" aria-hidden="true">
+            <div class="email-top"><span class="yb-logo yb-logo--sm">YourBrand</span></div>
+            <div class="email-body">
+              <p class="email-h mark">Big news</p>
+              <i class="ln"></i><i class="ln"></i><i class="ln ln--s"></i>
+              <span class="email-b">See what’s new</span>
             </div>
-            <p class="drift-slip"><svg class="drift-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="square"/></svg>{d.slip}</p>
-            </div>
-          </li>
-        ))}
+          </div>
+          <p class="note"><b>Wrong font</b><span>Product · Launch email</span></p>
+        </li>
+        <li class="piece-wrap pw--banner" style="--i:3">
+          <div class="piece banner" aria-hidden="true">
+            <p class="banner-h"><span class="squig">Unlock synergy at scale!</span></p>
+            <p class="banner-f">YourBrand Live</p>
+          </div>
+          <p class="note"><b>Doesn’t sound like you</b><span>Events · Banner</span></p>
+        </li>
       </ul>
     </div>
 
@@ -96,58 +110,91 @@ const changes = [
   </div>
 </Base>
 
+<script>
+  // The desk plays once: the pieces land one by one, each followed by its mark and note.
+  // Without the script (or with reduced motion) everything is simply shown.
+  const desk = document.querySelector('.desk');
+  if (desk && 'IntersectionObserver' in window) {
+    desk.classList.add('js-anim');
+    void desk.offsetHeight; // let the hidden starting state render before it can be switched on
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      requestAnimationFrame(() => requestAnimationFrame(() => desk.classList.add('is-on')));
+    }, { threshold: 0.3 });
+    io.observe(desk);
+  }
+</script>
+
 <style>
-  /* Opening: the headline on its own, then a titled row of four things AI made, each marked up like a proof */
+  /* Opening: the headline on its own, then a titled "desk" of four things AI made, each marked up like a proof */
   .mk-intro{padding-bottom:96px}
   .drift-title{font:500 clamp(24px,2.3vw,32px)/1.3 var(--mk-font);letter-spacing:-.015em;color:var(--mk-text);margin:120px 0 0;max-width:860px}
   .drift-title span{color:var(--mk-muted)}
-  .drift{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-  .drift-meta{font:400 15px/1.4 var(--mk-font);color:var(--mk-muted);margin:0 0 12px}
-  .drift-meta b{font-weight:500;color:var(--mk-text);margin-right:6px}
-  .art{position:relative;aspect-ratio:16/10;border-radius:6px;background:#EDEBE6;color:#0B0B0C;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
-  /* the reviewer's mark: a coral frame round whatever slipped */
-  .art-mark{outline:2px solid #F2603F;outline-offset:6px}
-  /* what slipped, pinned to the picture like a reviewer's flag (inside the AI half for the colour one) */
-  .art-wrap{position:relative}
-  .drift-slip{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;margin:0;padding:6px 10px 6px 6px;background:#F2603F;font:500 14px/1 var(--mk-font);color:#fff;white-space:nowrap}
-  .drift-x{flex:none;width:16px;height:16px;display:block}
-  .drift--colour .drift-slip{top:16px;right:16px;max-width:calc(71.4% - 24px);white-space:normal;line-height:1.2}
-  /* Sales: the wordmark squashed */
-  .art-logo{font:400 clamp(22px,2.2vw,30px)/1 var(--mk-display);display:inline-block;transform:scale(1.45,.62)}
-  .art-logo .art-mark{outline-offset:10px;outline-width:3px}
-  /* HR: two chips that are nearly the same yellow; the frame sits inside the AI one */
-  .drift--colour .art{gap:0;align-items:stretch}
-  .chip{flex:1;display:flex;align-items:flex-end;padding:10px 12px}
-  .chip i{font:700 11px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#0B0B0C;opacity:.7}
-  .chip--yours{flex:.4;background:#F6C443}
-  .chip--ai{background:#E2C25A;outline-offset:-8px}
-  /* Product: the heading in the brand font, then the same heading in a stand-in serif, framed */
-  .drift--font .art{flex-direction:column;gap:14px}
-  .art-good{font:400 clamp(22px,2vw,28px)/1 var(--mk-display)}
-  .art-bad{font:400 clamp(22px,2vw,28px)/1.1 Georgia,"Times New Roman",serif;color:#46464C;padding:0 4px}
-  /* Events: generic AI copy, underlined the way a spellchecker would */
-  .art-voice{font:italic 400 clamp(15px,1.3vw,18px)/1.4 Georgia,"Times New Roman",serif;text-align:center;padding:0 16px;color:#46464C;text-decoration:underline wavy #F2603F;text-decoration-thickness:2px;text-underline-offset:6px}
+  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;list-style:none;margin:56px 0 0;padding:0;position:relative;height:690px}
+  .piece-wrap{position:absolute;margin:0}
+  .piece{position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:visible}
+  .pw--deck{left:0;top:24px;width:46%;transform:rotate(-1.5deg)}
+  .pw--banner{left:30%;top:452px;width:38%;transform:rotate(1.2deg)}
+  .pw--ad{left:51%;top:0;width:21%;transform:rotate(2deg)}
+  .pw--email{left:77%;top:56px;width:23%;transform:rotate(-1deg)}
+  /* the reviewer's marks */
+  .mark{outline:2px solid var(--mark);outline-offset:5px}
+  .mark--in{outline-offset:-10px}
+  .squig{text-decoration:underline wavy var(--mark);text-decoration-thickness:2px;text-underline-offset:8px}
+  .note{margin:18px 0 0;padding-left:16px;border-left:2px solid var(--mark);font:400 14px/1.35 var(--mk-font);color:var(--mk-muted)}
+  .note b{display:flex;align-items:center;gap:6px;font-weight:500;font-size:17px;color:var(--mk-text);margin-bottom:2px}
+  .sw{display:inline-block;width:14px;height:14px}
+  .sw + .sw{margin-right:6px}
+  /* YourBrand: its wordmark and the four pieces */
+  .yb-logo{font:400 22px/1 var(--mk-display);color:var(--ink);display:inline-block;align-self:flex-start}
+  .deck .yb-logo{transform:scale(1.5,.6);transform-origin:0 50%}
+  .yb-logo--sm{font-size:15px;color:#fff}
+  .deck{aspect-ratio:16/9;background:var(--sand);padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between}
+  .deck-h{font:400 clamp(30px,3.6vw,52px)/.95 var(--mk-display);color:var(--ink);margin:0}
+  .deck-f{font:500 13px/1 var(--mk-font);color:var(--ink);opacity:.6;margin:0}
+  .ad{aspect-ratio:4/5;background:#4DB59A;padding:12% 11%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .ad-k{font:500 13px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0}
+  .ad-h{font:400 clamp(24px,2.4vw,34px)/.95 var(--mk-display);color:var(--ink);margin:0}
+  .ad-b{align-self:flex-start;margin-top:8px;background:var(--ink);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
+  .email{background:#fff}
+  .email-top{background:var(--ink);padding:14px 16px}
+  .email-body{padding:22px 18px 24px;display:flex;flex-direction:column;gap:8px}
+  .email-h{font:400 clamp(26px,2.4vw,34px)/1.1 Georgia,"Times New Roman",serif;color:var(--ink);margin:0 0 10px;align-self:flex-start}
+  .ln{display:block;height:7px;background:#E6E3DC;border-radius:2px}
+  .ln--s{width:60%}
+  .email-b{align-self:flex-start;margin-top:12px;background:var(--teal);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
+  .banner{aspect-ratio:3/1;background:var(--ink);padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .banner-h{font:italic 400 clamp(20px,2vw,28px)/1.2 Georgia,"Times New Roman",serif;color:#fff;margin:0}
+  .banner-f{font:400 15px/1 var(--mk-display);color:var(--teal);margin:0}
+  /* when it scrolls into view: each piece lands, then its mark and note appear (only when scripted and motion is welcome) */
+  @media (prefers-reduced-motion: no-preference){
+    /* hidden at once (no transition), then each part eases in with its own delay */
+    .desk.js-anim .piece-wrap{opacity:0;translate:0 24px}
+    .desk.js-anim .mark{outline-color:transparent}
+    .desk.js-anim .squig{text-decoration-color:transparent}
+    .desk.js-anim .note{opacity:0;translate:-8px 0}
+    .desk.js-anim.is-on .piece-wrap{opacity:1;translate:0 0;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .9s)}
+    .desk.js-anim.is-on .mark{outline-color:var(--mark);transition:outline-color .3s calc(var(--i) * .9s + .55s)}
+    .desk.js-anim.is-on .squig{text-decoration-color:var(--mark);transition:text-decoration-color .3s calc(var(--i) * .9s + .55s)}
+    .desk.js-anim.is-on .note{opacity:1;translate:0 0;transition:opacity .4s,translate .4s;transition-delay:calc(var(--i) * .9s + .75s)}
+  }
 
   /* How to start: three short numbered steps in a row */
   .first{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:1000px}
   .first li{border-top:1px solid var(--mk-line);padding-top:20px}
   .first-n{display:block;font:400 28px/1 var(--mk-display);color:var(--mk-gold);margin-bottom:14px}
   .first p{font:400 17px/1.5 var(--mk-font);color:var(--mk-body);margin:0}
-  @media (max-width: 1100px){
-    .drift{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width: 900px){
+    .desk{height:auto;display:grid;gap:48px;margin-top:40px}
+    .piece-wrap{position:static}
+    .pw--deck,.pw--banner{width:100%}
+    .pw--ad{width:62%;margin-left:8%}
+    .pw--email{width:70%;margin-left:auto}
+    .pw--email{order:3}.pw--banner{order:4}
   }
   @media (max-width: 600px){
     .drift-title{margin-top:72px}
-    .drift{gap:28px 16px;margin-top:28px}
-    .drift-meta{font-size:13px;margin-bottom:8px}
-    .drift-slip{top:8px;right:8px;font-size:11px;gap:4px;padding:4px 7px 4px 4px}
-    .drift--colour .drift-slip{top:14px;right:14px;max-width:calc(71.4% - 24px)}
-    .drift-x{width:12px;height:12px}
-    .art-logo,.art-voice{margin-top:22px}
-    .drift--font .art{padding-top:22px;gap:8px}
-    .art-logo{font-size:15px}
-    .art-logo .art-mark{outline-offset:6px;outline-width:2px}
-    .art-voice{font-size:14px;line-height:2;padding:0 10px;text-underline-offset:4px}
     .first{grid-template-columns:1fr;gap:20px;margin-top:36px}
   }
   /* the same grey cards as the Quadrado section on the homepage, text only */
