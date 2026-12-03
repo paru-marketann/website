@@ -52,6 +52,29 @@ const benefits = [
       <img class="qd-pattern" src="/quadrado/pattern-few-wide.svg" alt="" width="480" height="360" />
     </div>
 
+    <!-- The Quadrado film (about a minute, no sound). It starts from the beginning the first time it
+         scrolls into view, pauses when scrolled away, and stops on its end card. Viewers can pause,
+         play and restart it. People who prefer reduced motion see the poster until they press play.
+         Files in public/quadrado/film/. -->
+    <figure class="qd-film">
+      <video class="qd-video" muted playsinline preload="metadata" width="1600" height="900"
+        poster="/quadrado/film/quadrado-film-poster.jpg"
+        aria-label="Short film: AI gets close to your brand but not exact. Quadrado reads your rulebook, turns each rule into a square, builds squares into tiles, panels and templates, and puts whatever your team makes with AI back on brand.">
+        <source src="/quadrado/film/quadrado-film.webm" type="video/webm" />
+        <source src="/quadrado/film/quadrado-film.mp4" type="video/mp4" />
+      </video>
+      <div class="qd-bar">
+        <button class="qd-btn qd-toggle" type="button" aria-label="Play the film" data-state="paused">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="qd-btn qd-restart" type="button" aria-label="Play the film from the start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7v3L7.5 6 12 2z" fill="currentColor" /></svg>
+        </button>
+        <div class="qd-rail" aria-hidden="true"><i></i></div>
+      </div>
+    </figure>
+
     <ol class="steps">
       {steps.map((step, i) => (
         <li class="step">
@@ -83,6 +106,45 @@ const benefits = [
   <CreateMarquee />
 </section>
 
+<script>
+  // The film starts from the beginning the first time it comes into view, pauses while off screen,
+  // and stops on its end card. A pause by the viewer sticks; restart always plays from the start.
+  const film = document.querySelector<HTMLVideoElement>('.qd-video');
+  const toggle = document.querySelector<HTMLButtonElement>('.qd-toggle');
+  const restart = document.querySelector<HTMLButtonElement>('.qd-restart');
+  const fill = document.querySelector<HTMLElement>('.qd-rail i');
+  if (film && toggle && restart && fill) {
+    let wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+    let started = false;
+    const show = () => {
+      const playing = !film.paused && !film.ended;
+      toggle.dataset.state = playing ? 'playing' : 'paused';
+      toggle.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film');
+    };
+    const sync = () => {
+      if (wanted && visible && !film.ended) {
+        if (!started) { film.currentTime = 0; started = true; }
+        film.play().catch(() => {});
+      } else if (!film.paused) film.pause();
+    };
+    toggle.addEventListener('click', () => {
+      if (film.ended) film.currentTime = 0;
+      wanted = film.paused || film.ended;
+      started = true;
+      if (wanted) film.play().catch(() => {}); else film.pause();
+    });
+    restart.addEventListener('click', () => { wanted = true; started = true; film.currentTime = 0; film.play().catch(() => {}); });
+    ['play', 'pause', 'ended'].forEach((e) => film.addEventListener(e, show));
+    film.addEventListener('timeupdate', () => {
+      fill.style.transform = 'scaleX(' + (film.duration ? film.currentTime / film.duration : 0) + ')';
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(film);
+    } else { visible = true; sync(); }
+  }
+</script>
+
 <style>
   /* Quadrado tokens (from the Quadrado design system) */
   .qd{--mk-text:#17181B; --mk-body:#5E6269; --mk-muted:#5E6269; --mk-line:#DDD7CE;
@@ -104,8 +166,21 @@ const benefits = [
 
   .qd-lead{font:400 clamp(16px,1.25vw,18px)/1.55 var(--q-font);color:var(--mk-body);margin:0;max-width:620px}
 
+  /* the film: a screen with a hairline rule, then a slim bar of controls in Quadrado's style */
+  .qd-film{margin:88px 0 0;border:1px solid var(--mk-line);border-radius:10px;overflow:hidden;background:var(--q-surface)}
+  .qd-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--q-paper)}
+  .qd-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--mk-line)}
+  .qd-btn{width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--mk-line);background:var(--q-surface);
+    color:var(--mk-text);display:grid;place-items:center;cursor:pointer;padding:0}
+  .qd-btn:hover{background:var(--q-paper)}
+  .qd-btn:focus-visible{outline:2px solid #2067CB;outline-offset:2px}
+  .qd-btn svg{width:18px;height:18px}
+  .qd-toggle[data-state="playing"] .i-play, .qd-toggle[data-state="paused"] .i-pause{display:none}
+  .qd-rail{flex:1;height:3px;margin-left:8px;background:var(--mk-line);border-radius:2px;overflow:hidden}
+  .qd-rail i{display:block;height:100%;background:#2067CB;transform:scaleX(0);transform-origin:0 50%}
+
   /* cards: white surface on paper, hairline rule, Quadrado's card radius */
-  .steps{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .step{background:var(--q-surface);border:1px solid var(--mk-line);border-radius:10px;overflow:hidden}
   .step-text{padding:24px 24px 32px}
   .step h3{font:500 20px/26px var(--q-font);letter-spacing:-.01em;margin:0 0 10px;color:var(--mk-text)}
@@ -129,7 +204,8 @@ const benefits = [
     .qd-pattern{justify-self:start;max-width:320px}
     .qd-meet{font-size:clamp(40px,9vw,60px)}
     .qd-meet img{height:clamp(34px,7.6vw,51px)}
-    .steps{grid-template-columns:1fr;margin-top:40px}
+    .steps{grid-template-columns:1fr;margin-top:16px}
+    .qd-film{margin-top:56px}
     .create{margin-top:96px;grid-template-columns:1fr;gap:40px}
     .benefits{padding-top:0;gap:24px}
     .create h3{font-size:clamp(34px,6vw,46px)}
