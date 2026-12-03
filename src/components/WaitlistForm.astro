@@ -1,28 +1,50 @@
 ---
-// Waitlist signup. POSTs JSON { form: 'beta', email } to PUBLIC_FORM_ENDPOINT (the Formspree
-// form shared with the contact form). While that is unset the form only shows the thank-you and
-// stores nothing. On success, ticker tape bursts out from behind the form and the thank-you pops
-// up in a speech bubble under it. The wrapper is the #beta anchor: "Join the beta" links elsewhere on the
-// site point at /#beta, and arriving there puts the cursor in the email field.
+// Email signup box. POSTs JSON { form, email } to PUBLIC_FORM_ENDPOINT (the Formspree form shared
+// with the contact form); `form` tells the submissions apart. While the endpoint is unset the form
+// only shows the thank-you and stores nothing. On success, ticker tape bursts out from behind the
+// form and the thank-you pops up in a speech bubble under it.
+// Used twice on the homepage, so everything is per instance (no fixed ids in the script):
+//   hero:     id "brand-check", form "brand-check", button "Get my brand check"
+//   Quadrado: id "beta", form "beta", button "Try it on my brand", variant "quadrado"
+// The wrapper's id is an anchor: arriving at it (e.g. from a "Get my brand check" link elsewhere)
+// puts the cursor in the email field.
 // variant "quadrado": restyled in Quadrado's brand (white field, cobalt button, Quadrado colours in
-// the ticker tape) for the Quadrado section, which is where the signup lives.
+// the ticker tape) for the Quadrado section.
 interface Props {
+  id?: string;
+  form?: string;
+  button?: string;
+  subject?: string;
   note?: string;
+  thanksTitle?: string;
+  thanksLine?: string;
   variant?: 'marketann' | 'quadrado';
 }
-const { note = 'Early access for a small group of teams.', variant = 'marketann' } = Astro.props;
+const {
+  id = 'beta',
+  form = 'beta',
+  button = 'Join the beta',
+  subject = 'New Marketann beta signup',
+  note = '',
+  thanksTitle = 'You’re on the list!',
+  thanksLine = 'Thanks for signing up. We’ll be in touch soon.',
+  variant = 'marketann',
+} = Astro.props;
+const emailId = `${id}-email`;
 ---
 
-<div class:list={["wl", variant === "quadrado" && "wl--q"]} id="beta">
-  <!-- the ticker tape is drawn here, behind the form, and spills well past it -->
-  <canvas class="wl-burst" id="wl-burst" aria-hidden="true"></canvas>
-  <form class="mk-form" id="mk-form" novalidate data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT ?? ''}>
-    <label for="mk-email" class="mk-sr">Work email</label>
-    <input id="mk-email" name="email" type="email" autocomplete="email" placeholder="Work email" required />
-    <button class="mk-btn" type="submit">Join the beta</button>
-  </form>
+<div class="wl-block" data-wl data-form={form} data-subject={subject} data-thanks-title={thanksTitle} data-thanks-line={thanksLine}>
+  <div class:list={["wl", variant === "quadrado" && "wl--q"]} id={id}>
+    <!-- the ticker tape is drawn here, behind the form, and spills well past it -->
+    <canvas class="wl-burst" aria-hidden="true"></canvas>
+    <form class="mk-form" novalidate data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT ?? ''}>
+      <label for={emailId} class="mk-sr">Work email</label>
+      <input id={emailId} name="email" type="email" autocomplete="email" placeholder="Work email" required />
+      <button class="mk-btn" type="submit">{button}</button>
+    </form>
+  </div>
+  <p class:list={["mk-note", variant === "quadrado" && "mk-note--q", !note && "mk-note--empty"]} aria-live="polite">{note}<slot /></p>
 </div>
-<p class:list={["mk-note", variant === "quadrado" && "mk-note--q"]} id="mk-note" aria-live="polite">{note}</p>
 
 <style>
   .wl{position:relative;isolation:isolate;max-width:500px;scroll-margin-top:160px}  /* scroll-margin: clear of the nav when jumped to */  /* isolate: the canvas sits behind the form, above the page */
@@ -33,7 +55,10 @@ const { note = 'Early access for a small group of teams.', variant = 'marketann'
     font:400 17px var(--mk-font);color:var(--mk-text);padding:0 12px 0 14px}
   input::placeholder{color:var(--mk-muted)}
   button{flex:none}
-  .mk-note{font:400 13px var(--mk-font);color:var(--mk-muted);margin:14px 0 0}
+  .mk-note{font:400 13px/1.5 var(--mk-font);color:var(--mk-muted);margin:14px 0 0;max-width:500px}
+  .mk-note :global(a){color:var(--mk-body);text-underline-offset:3px}
+  .mk-note :global(a:hover){color:var(--mk-text)}
+  .mk-note--empty:empty{margin:0}  /* no small print: no gap until there's a message */
   .mk-note.ok{color:var(--mk-text)}
   .mk-note.err{color:#F08A70}
 
@@ -72,42 +97,13 @@ const { note = 'Early access for a small group of teams.', variant = 'marketann'
 </style>
 
 <script>
-  const form = document.getElementById('mk-form') as HTMLFormElement;
-  const input = document.getElementById('mk-email') as HTMLInputElement;
-  const button = form.querySelector('button') as HTMLButtonElement;
-  const note = document.getElementById('mk-note') as HTMLParagraphElement;
-  const canvas = document.getElementById('wl-burst') as HTMLCanvasElement;
-  const endpoint = form.dataset.endpoint;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const defaultNote = note.textContent ?? '';
-  // keep the base classes (including the Quadrado variant's) and only swap the state
-  const setState = (state: '' | 'ok' | 'err') => {
-    note.classList.remove('ok', 'err');
-    if (state) note.classList.add(state);
-  };
-  const showError = (text: string) => {
-    setState('err');
-    note.textContent = text;
-  };
-  const showThanks = () => {
-    const bubble = document.createElement('span');
-    bubble.className = 'wl-bubble';
-    const title = document.createElement('b');
-    title.textContent = 'You’re on the list!';
-    const line = document.createElement('span');
-    line.textContent = 'Thanks for signing up. We’ll be in touch soon.';
-    bubble.append(title, line);
-    setState('ok');
-    note.replaceChildren(bubble);
-  };
-
-  // Ticker tape: strips and a few dots in the brand golds, cream and coral, fired from behind the
-  // form in a fan that's mostly upwards, then fluttering down under gravity and fading out.
-  const COLOURS = form.closest('.wl--q')
-    ? ['#1EB3A1', '#B174D4', '#E8796C', '#3177DC', '#D5679C', '#35B5C0', '#8A84E4']  // Quadrado's seven colours
-    : ['#FFE680', '#F6C443', '#F09C3C', '#EDEBE6', '#F2603F', '#FFFFFF'];
-  const burst = () => {
+  // Ticker tape: strips and a few dots in the brand colours, fired from behind the form in a fan
+  // that's mostly upwards, then fluttering down under gravity and fading out.
+  const MARKETANN = ['#FFE680', '#F6C443', '#F09C3C', '#EDEBE6', '#F2603F', '#FFFFFF'];
+  const QUADRADO = ['#1EB3A1', '#B174D4', '#E8796C', '#3177DC', '#D5679C', '#35B5C0', '#8A84E4'];  // Quadrado's seven colours
+  const burst = (canvas: HTMLCanvasElement, form: HTMLFormElement, colours: string[]) => {
     if (reduced) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -132,7 +128,7 @@ const { note = 'Early access for a small group of teams.', variant = 'marketann'
         h: strip ? 12 + Math.random() * 8 : 0,             // h 0: a dot
         rot: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 12,
         flip: Math.random() * Math.PI, flipRate: 6 + Math.random() * 8,
-        colour: COLOURS[(Math.random() * COLOURS.length) | 0],
+        colour: colours[(Math.random() * colours.length) | 0],
         life: 1.9 + Math.random() * 1.1,                   // seconds before it has faded out
       };
     });
@@ -170,49 +166,84 @@ const { note = 'Early access for a small group of teams.', variant = 'marketann'
     requestAnimationFrame(frame);
   };
 
-  // Arriving at #beta (from a "Join the beta" link): put the cursor in the email field. preventScroll
-  // leaves the smooth scroll to the anchor alone.
-  const focusIfBeta = () => { if (location.hash === '#beta') input.focus({ preventScroll: true }); };
-  focusIfBeta();
-  window.addEventListener('hashchange', focusIfBeta);
-  // a link to #beta clicked while already there doesn't change the hash, so catch the click too
-  document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest?.('a[href$="#beta"]');
-    if (a) window.setTimeout(focusIfBeta, 0);
-  });
+  document.querySelectorAll<HTMLElement>('[data-wl]').forEach((root) => {
+    const wrap = root.querySelector('.wl') as HTMLElement;
+    const form = root.querySelector('form') as HTMLFormElement;
+    const input = form.querySelector('input') as HTMLInputElement;
+    const button = form.querySelector('button') as HTMLButtonElement;
+    const note = root.querySelector('.mk-note') as HTMLParagraphElement;
+    const canvas = root.querySelector('.wl-burst') as HTMLCanvasElement;
+    const endpoint = form.dataset.endpoint;
+    const { form: formName = 'beta', subject = '', thanksTitle = '', thanksLine = '' } = root.dataset;
+    const colours = wrap.classList.contains('wl--q') ? QUADRADO : MARKETANN;
 
-  // clear an error as soon as the email is edited
-  input.addEventListener('input', () => {
-    if (note.classList.contains('err')) {
-      setState('');
-      note.textContent = defaultNote;
-    }
-  });
+    // the small print can hold a link, so keep its nodes (not just its text) to put back
+    const defaultNote = Array.from(note.childNodes, (n) => n.cloneNode(true));
+    // keep the base classes (including the Quadrado variant's) and only swap the state
+    const setState = (state: '' | 'ok' | 'err') => {
+      note.classList.remove('ok', 'err');
+      if (state) note.classList.add(state);
+    };
+    const showError = (text: string) => {
+      setState('err');
+      note.textContent = text;
+    };
+    const showThanks = () => {
+      const bubble = document.createElement('span');
+      bubble.className = 'wl-bubble';
+      const title = document.createElement('b');
+      title.textContent = thanksTitle;
+      const line = document.createElement('span');
+      line.textContent = thanksLine;
+      bubble.append(title, line);
+      setState('ok');
+      note.replaceChildren(bubble);
+    };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showError('Please enter a valid email address.');
-      input.focus();
-      return;
-    }
-    const done = () => { burst(); showThanks(); form.reset(); };
-    if (!endpoint) { done(); return; }
-    button.disabled = true;
-    try {
-      const r = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        // _subject sets the notification email's subject line in Formspree
-        body: JSON.stringify({ form: 'beta', email, _subject: 'New Marketann beta signup' }),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      done();
-    } catch {
-      showError('Something went wrong. Please email info@marketann.ai instead.');
-    } finally {
-      button.disabled = false;
-    }
+    // Arriving at this form's anchor: put the cursor in the email field. preventScroll leaves the
+    // smooth scroll to the anchor alone.
+    const focusIfHere = () => { if (location.hash === `#${wrap.id}`) input.focus({ preventScroll: true }); };
+    focusIfHere();
+    window.addEventListener('hashchange', focusIfHere);
+    // a link clicked while the hash is already set doesn't change it, so catch the click too
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.(`a[href$="#${wrap.id}"]`);
+      if (a) window.setTimeout(focusIfHere, 0);
+    });
+
+    // clear an error as soon as the email is edited
+    input.addEventListener('input', () => {
+      if (note.classList.contains('err')) {
+        setState('');
+        note.replaceChildren(...defaultNote.map((n) => n.cloneNode(true)));
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('Please enter a valid email address.');
+        input.focus();
+        return;
+      }
+      const done = () => { burst(canvas, form, colours); showThanks(); form.reset(); };
+      if (!endpoint) { done(); return; }
+      button.disabled = true;
+      try {
+        const r = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          // _subject sets the notification email's subject line in Formspree
+          body: JSON.stringify({ form: formName, email, _subject: subject }),
+        });
+        if (!r.ok) throw new Error(String(r.status));
+        done();
+      } catch {
+        showError('Something went wrong. Please email info@marketann.ai instead.');
+      } finally {
+        button.disabled = false;
+      }
+    });
   });
 </script>
