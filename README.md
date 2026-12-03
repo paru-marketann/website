@@ -28,9 +28,14 @@ Day-to-day: make a branch, commit, push it, open a pull request, check the previ
 src/
   layouts/Base.astro           <head>, fonts, global styles
   styles/global.css            design tokens, reset, Apercu @font-face
-  pages/index.astro            the landing page
+  pages/
+    index.astro                the homepage
+    work-with-us.astro         Work with us page
+    about.astro                About page (built, not linked or indexed yet: see the TODOs)
+    privacy.astro              privacy placeholder
   components/
-    Header.astro, Hero.astro, HowItWorks.astro, WhyUs.astro, Footer.astro, Logo.astro
+    Header.astro, Hero.astro, WorkWithUs.astro, WorkPoints.astro, Quadrado.astro,
+    TwoWays.astro, WhyUs.astro, Footer.astro, Logo.astro
     ContactForm.astro          contact section + form (see below)
     WaitlistForm.astro         email signup (see below)
     BrandEngine/               the hero animation (markup, namespaced CSS, timeline in TS)
@@ -44,15 +49,16 @@ is prefixed with `.be`.
 
 ## Forms (Formspree)
 
-Both the beta signup (the hero form) and the contact form post to one Formspree form. Copy `.env.example` to `.env`
+All three forms post to one Formspree form: the brand check email box (hero), the Quadrado
+early access email box (Quadrado section) and the contact form. Copy `.env.example` to `.env`
 and set `PUBLIC_FORM_ENDPOINT` to its URL (`https://formspree.io/f/...`), then restart the dev
 server. The same variable needs setting on the host, since it's baked in at build time.
 
-Every submission includes `form: "beta"` or `form: "contact"`. Beta signups are just an
-email; contact entries add name, company and message. Each sets `_subject` so the notification
+Every submission includes `form: "brand-check"`, `form: "beta"` or `form: "contact"`. The two
+email boxes send just an email; contact entries add name, company and message. Each sets `_subject` so the notification
 emails are easy to tell apart.
 
-If the variable is unset, the beta signup just shows its thank-you message (storing nothing) and the
+If the variable is unset, the email boxes just show its thank-you message (storing nothing) and the
 contact form opens a pre-filled email to info@marketann.ai. The contact form also has a hidden
 "website" field that catches bots: anything that fills it in is quietly dropped.
 

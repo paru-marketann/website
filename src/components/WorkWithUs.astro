@@ -1,0 +1,19 @@
+---
+// Homepage: working with Marketann, straight after the hero. Links through to the Work with us page.
+import WorkPoints from './WorkPoints.astro';
+---
+
+<section class="mk-section wwu" id="work-with-us" aria-labelledby="wwu-title">
+  <div class="mk-wrap">
+    <h2 class="mk-h2 wwu-h2" id="wwu-title">We help companies use AI everywhere and still look like themselves</h2>
+    <p class="mk-lead">Marketing isn’t the only team creating with AI any more. Even when the tools have your brand loaded, they fill the gaps with guesses, so the work comes out close to your brand rather than exactly it.</p>
+    <WorkPoints />
+    <a class="mk-btn wwu-btn" href="/work-with-us">See how we work</a>
+  </div>
+</section>
+
+<style>
+  .wwu-h2{max-width:900px;text-wrap:balance}
+  .wwu-btn{margin-top:56px}
+  @media (max-width: 900px){ .wwu-btn{margin-top:40px} }
+</style>

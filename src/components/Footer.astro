@@ -2,22 +2,38 @@
 import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
+const onHome = (Astro.url.pathname.replace(/\/$/, '') || '/') === '/';
+const home = onHome ? '' : '/';
 ---
 
 <footer class="mk-foot mk-section--light">
   <div class="mk-wrap mk-foot-row">
-    <a class="mk-mail" href="mailto:info@marketann.ai">info@marketann.ai</a>
+    <div class="mk-foot-about">
+      <a class="mk-mail" href="mailto:info@marketann.ai">info@marketann.ai</a>
+      <small>Helping brands stay recognisable as AI makes more of what we see.<br />Quadrado is a Marketann product.</small>
+    </div>
+    <nav class="mk-foot-nav" aria-label="Footer">
+      <a href="/work-with-us">Work with us</a>
+      <a href={`${home}#quadrado`}>Quadrado</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
     <small>© {year} Marketann</small>
   </div>
   <!-- the wordmark across the full page width, its bottom cut off by the page edge -->
   <div class="mk-foot-mark">
-    <a class="mk-logo" href="#top" aria-label="Marketann"><Logo /></a>
+    <a class="mk-logo" href={onHome ? '#top' : '/'} aria-label="Marketann home"><Logo /></a>
   </div>
 </footer>
 
 <style>
   .mk-foot{padding-top:48px;overflow:hidden}  /* light, no rule above: it runs on from the contact section as one panel */
-  .mk-foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap}
+  .mk-foot-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 32px;flex-wrap:wrap}
+  .mk-foot-about{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .mk-foot-about small{line-height:1.5}
+  .mk-foot-nav{display:flex;gap:24px;flex-wrap:wrap}
+  .mk-foot-nav a{font:500 15px var(--mk-font);text-decoration:none;color:var(--mk-body);transition:color .2s}
+  .mk-foot-nav a:hover{color:var(--mk-text)}
   .mk-mail{font:500 16px var(--mk-font);text-decoration:none;border-bottom:1px solid var(--mk-muted);padding-bottom:2px;transition:border-color .2s}
   .mk-mail:hover{border-bottom-color:var(--mk-text)}
   small{font:400 13px var(--mk-font);color:var(--mk-muted)}
@@ -31,5 +47,6 @@ const year = new Date().getFullYear();
 
   @media (max-width: 900px){
     .mk-foot-mark{margin-top:40px}
+    .mk-foot-row{flex-direction:column;align-items:flex-start}
   }
 </style>

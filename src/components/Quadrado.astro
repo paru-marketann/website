@@ -1,0 +1,213 @@
+---
+// The Quadrado section, in Quadrado's own brand rather than Marketann's (see the Quadrado design
+// system): warm paper ground, Instrument Sans at weight 500 in sentence case, hairline rules rather
+// than shadows, the colour wordmark and the "Few, wide" shape pattern from public/quadrado/.
+// The tokens below re-point the shared colour variables, so anything inside picks them up.
+import WaitlistForm from './WaitlistForm.astro';
+import CreateMarquee from './CreateMarquee.astro';
+
+// Two touching Quadrado cells per row (28px squares): arc + square, arc + triangle, triangle + arc, square + arc.
+const S = 28;
+const cell = (k: string, x: number, r: number, c: string) => {
+  const d = k === 'sq' ? `M${x} 0h${S}v${S}h-${S}Z` : k === 'arc' ? `M${x} ${S}V0A${S} ${S} 0 0 1 ${x + S} ${S}Z` : `M${x} 0L${x + S} ${S}H${x}Z`;
+  return `<path d="${d}" transform="rotate(${r * 90} ${x + S / 2} ${S / 2})" fill="${c}"/>`;
+};
+const marks = [
+  cell('arc', 0, 0, '#1EB3A1') + cell('sq', S, 0, '#8A84E4'),
+  cell('arc', 0, 3, '#3177DC') + cell('tri', S, 1, '#35B5C0'),
+  cell('tri', 0, 3, '#D5679C') + cell('arc', S, 0, '#2067CB'),
+  cell('sq', 0, 0, '#B174D4') + cell('arc', S, 1, '#E8796C'),
+];
+
+const steps = [
+  {
+    title: 'Confidence',
+    body: 'Everything comes from your own brand book, so it looks like you and nobody else, every time.',
+  },
+  {
+    title: 'Time back',
+    body: 'Brief it in the morning, ship it the same day. No more going round in circles with AI.',
+  },
+  {
+    title: 'Money saved',
+    body: 'No agency retainers or freelance fees for everyday work.',
+  },
+  {
+    title: 'Ownership',
+    body: 'Your brand and marketing teams stay in charge, in-house. AI does the making, you make the calls.',
+  },
+] as const;
+
+---
+
+<section class="mk-section mk-section--light how qd" id="quadrado" aria-labelledby="how-title">
+  <div class="mk-wrap">
+    <div class="qd-top">
+      <div>
+        <!-- One idea, one line, one action, and lots of air. The wordmark does the introducing. -->
+        <h2 class="qd-meet" id="how-title"><span>Meet</span> <img src="/quadrado/quadrado-wordmark-colour.svg" alt="Quadrado" width="2130" height="240" /></h2>
+        <p class="qd-line">Quadrado helps AI understand your brand the way your designer does.</p>
+        <div class="qd-beta">
+          <WaitlistForm
+            variant="quadrado"
+            button="Try it on my brand"
+            subject="New Quadrado early access request"
+            thanksTitle="You’re on the list!"
+            thanksLine="Thanks. We’ll be in touch soon to try Quadrado on your brand."
+          />
+        </div>
+      </div>
+      <img class="qd-pattern" src="/quadrado/pattern-few-wide.svg" alt="" width="480" height="360" />
+    </div>
+
+    <!-- The Quadrado film (about a minute, no sound). It starts from the beginning the first time it
+         scrolls into view, pauses when scrolled away, and stops on its end card. Viewers can pause,
+         play and restart it. People who prefer reduced motion see the poster until they press play.
+         Files in public/quadrado/film/. -->
+    <figure class="qd-film">
+      <video class="qd-video" muted playsinline preload="metadata" width="1600" height="900"
+        poster="/quadrado/film/quadrado-film-poster.jpg"
+        aria-label="Short film: AI gets close to your brand but not exact. Quadrado reads your rulebook, turns each rule into a square, builds squares into tiles, panels and templates, and puts whatever your team makes with AI back on brand.">
+        <source src="/quadrado/film/quadrado-film.webm" type="video/webm" />
+        <source src="/quadrado/film/quadrado-film.mp4" type="video/mp4" />
+      </video>
+      <div class="qd-bar">
+        <button class="qd-btn qd-toggle" type="button" aria-label="Play the film" data-state="paused">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="qd-btn qd-restart" type="button" aria-label="Play the film from the start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7v3L7.5 6 12 2z" fill="currentColor" /></svg>
+        </button>
+        <div class="qd-rail" aria-hidden="true"><i></i></div>
+      </div>
+    </figure>
+
+    <div class="create">
+      <h3>Create anything</h3>
+      <p class="qd-lead">From a landing page to an event banner to an update on your website, build whatever you need without calling anyone in.</p>
+    </div>
+
+    <ol class="steps">
+      {steps.map((step, i) => (
+        <li class="step">
+          <div class="step-text">
+            <svg class="step-mark" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" set:html={marks[i]} />
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+  </div>
+  <CreateMarquee />
+</section>
+
+<script>
+  // The film starts from the beginning the first time it comes into view, pauses while off screen,
+  // and stops on its end card. A pause by the viewer sticks; restart always plays from the start.
+  const film = document.querySelector<HTMLVideoElement>('.qd-video');
+  const toggle = document.querySelector<HTMLButtonElement>('.qd-toggle');
+  const restart = document.querySelector<HTMLButtonElement>('.qd-restart');
+  const fill = document.querySelector<HTMLElement>('.qd-rail i');
+  if (film && toggle && restart && fill) {
+    let wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+    let started = false;
+    const show = () => {
+      const playing = !film.paused && !film.ended;
+      toggle.dataset.state = playing ? 'playing' : 'paused';
+      toggle.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film');
+    };
+    const sync = () => {
+      if (wanted && visible && !film.ended) {
+        if (!started) { film.currentTime = 0; started = true; }
+        film.play().catch(() => {});
+      } else if (!film.paused) film.pause();
+    };
+    toggle.addEventListener('click', () => {
+      if (film.ended) film.currentTime = 0;
+      wanted = film.paused || film.ended;
+      started = true;
+      if (wanted) film.play().catch(() => {}); else film.pause();
+    });
+    restart.addEventListener('click', () => { wanted = true; started = true; film.currentTime = 0; film.play().catch(() => {}); });
+    ['play', 'pause', 'ended'].forEach((e) => film.addEventListener(e, show));
+    film.addEventListener('timeupdate', () => {
+      fill.style.transform = 'scaleX(' + (film.duration ? film.currentTime / film.duration : 0) + ')';
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(film);
+    } else { visible = true; sync(); }
+  }
+</script>
+
+<style>
+  /* Quadrado tokens (from the Quadrado design system) */
+  .qd{--mk-text:#17181B; --mk-body:#5E6269; --mk-muted:#5E6269; --mk-line:#DDD7CE;
+    --q-paper:#F0EBE4; --q-surface:#FFFFFF; --q-mint:#1EB3A1; --q-mint-dark:#01A292;
+    --q-font:"Instrument Sans","Helvetica Neue",Arial,sans-serif; --q-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    background:var(--q-paper);color:var(--mk-text);font-family:var(--q-font)}
+  .qd ::selection{background:#17181B;color:#FFFFFF}
+
+  /* headline block on clear paper, the pattern beside it (never under text) */
+  .qd-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px;align-items:center}
+  /* "Meet [wordmark]": the word set in Quadrado's heading style, the wordmark sized to its cap height.
+     Wraps under itself on narrow screens rather than shrinking the wordmark */
+  .qd-meet{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:0 0 28px;
+    font:500 clamp(44px,5.6vw,76px)/1 var(--q-font);letter-spacing:-.035em;color:var(--mk-text)}
+  .qd-meet img{display:block;height:clamp(38px,4.8vw,65px);width:auto;max-width:100%}
+  .qd-line{font:500 clamp(19px,1.8vw,24px)/1.3 var(--q-font);letter-spacing:-.01em;color:var(--mk-text);margin:0;max-width:30ch}
+  .qd-beta{margin-top:40px}
+  .qd-pattern{display:block;width:100%;max-width:440px;height:auto;justify-self:end}
+
+  .qd-lead{font:400 clamp(16px,1.25vw,18px)/1.55 var(--q-font);color:var(--mk-body);margin:0;max-width:620px}
+
+  /* the film: a screen with a hairline rule, then a slim bar of controls in Quadrado's style */
+  .qd-film{margin:88px 0 0;border:1px solid var(--mk-line);border-radius:10px;overflow:hidden;background:var(--q-surface)}
+  .qd-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--q-paper)}
+  .qd-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--mk-line)}
+  .qd-btn{width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--mk-line);background:var(--q-surface);
+    color:var(--mk-text);display:grid;place-items:center;cursor:pointer;padding:0}
+  .qd-btn:hover{background:var(--q-paper)}
+  .qd-btn:focus-visible{outline:2px solid #2067CB;outline-offset:2px}
+  .qd-btn svg{width:18px;height:18px}
+  .qd-toggle[data-state="playing"] .i-play, .qd-toggle[data-state="paused"] .i-pause{display:none}
+  .qd-rail{flex:1;height:3px;margin-left:8px;background:var(--mk-line);border-radius:2px;overflow:hidden}
+  .qd-rail i{display:block;height:100%;background:#2067CB;transform:scaleX(0);transform-origin:0 50%}
+
+  /* benefits: four quadrants split by a hairline cross (no boxes); each has its two-cell mark beside the heading, copy beneath */
+  .steps{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{padding:36px 56px 36px 0}
+  .step:nth-child(2n){padding:36px 0 36px 56px;border-left:1px solid var(--mk-line)}
+  .step:nth-child(n+3){border-top:1px solid var(--mk-line)}
+  .step-text{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:20px;row-gap:12px;align-items:center}
+  .step-mark{display:block}
+  .step h3{font:500 32px/36px var(--q-font);letter-spacing:-.025em;margin:0;color:var(--mk-text)}
+  .step p{grid-column:2;font:400 17px/26px var(--q-font);color:var(--mk-body);margin:0;max-width:42ch}
+
+  /* what you can make: between the film and the benefits */
+  .create{margin-top:96px;max-width:720px}
+  .create h3{font:500 clamp(36px,3.6vw,52px)/1 var(--q-font);letter-spacing:-.035em;margin:0 0 14px;color:var(--mk-text)}
+  /* the examples strip runs to the very bottom of the section and tucks under the dark section below */
+  .how{padding-bottom:0}
+
+  @media (max-width: 900px){
+    .qd-top{grid-template-columns:1fr;gap:40px}
+    .qd-beta{margin-top:32px}
+    .qd-pattern{justify-self:start;max-width:320px}
+    .qd-meet{font-size:clamp(40px,9vw,60px)}
+    .qd-meet img{height:clamp(34px,7.6vw,51px)}
+    .steps{margin-top:48px;grid-template-columns:1fr}
+    .step,.step:nth-child(2n){padding:28px 0;border-left:0}
+    .step + .step{border-top:1px solid var(--mk-line)}
+    .step-text{grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:10px}
+    .step-mark{width:44px;height:22px}
+    .step h3{font-size:26px;line-height:30px}
+    .step p{grid-column:1 / -1;font-size:16px;line-height:25px}
+    .qd-film{margin-top:56px}
+    .create{margin-top:64px}
+    .create h3{font-size:clamp(34px,6vw,46px)}
+  }
+</style>

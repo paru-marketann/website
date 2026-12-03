@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import HowItWorks from '../components/HowItWorks.astro';
+import WorkWithUs from '../components/WorkWithUs.astro';
+import Quadrado from '../components/Quadrado.astro';
+import TwoWays from '../components/TwoWays.astro';
 import WhyUs from '../components/WhyUs.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Footer from '../components/Footer.astro';
@@ -11,17 +13,13 @@ import Footer from '../components/Footer.astro';
 <Base>
   <Header />
   <Hero />
-  <HowItWorks />
+  <WorkWithUs />
+  <Quadrado />
+  <TwoWays />
   <WhyUs />
-  <!-- contact + footer: one light panel, at least a screen tall, that slides over the nav -->
+  <!-- contact + footer: one light panel, at least a screen tall, that slides over the nav (see .mk-end) -->
   <div class="mk-end">
     <ContactForm />
     <Footer />
   </div>
 </Base>
-
-<style>
-  /* z-index above the fixed nav (50), so the nav disappears behind the panel as it scrolls up */
-  .mk-end{position:relative;z-index:60;min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF}
-  .mk-end > :global(footer){margin-top:auto}  /* any spare height goes above the footer, keeping the logo on the bottom edge */
-</style>

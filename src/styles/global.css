@@ -58,11 +58,17 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 
 /* Primary button: cream and fully round */
 .mk-btn{position:relative;height:52px;border:0;cursor:pointer;background:var(--mk-text);color:var(--mk-bg);font:700 15px var(--mk-font);text-transform:uppercase;letter-spacing:.04em;padding:0 24px;border-radius:999px;transition:background .2s}
-.mk-btn:hover{background:#fff}  /* hover: just a touch brighter; no glow, no press effect */
+.mk-btn:hover{background:#fff}
+a.mk-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}  /* the same button as a link */  /* hover: just a touch brighter; no glow, no press effect */
 .mk-btn:disabled{opacity:.6;cursor:default}
+/* Secondary button: outlined, for when it sits beside a primary one */
+.mk-btn--ghost{background:transparent;color:var(--mk-text);box-shadow:inset 0 0 0 1.5px var(--mk-text)}
+.mk-btn--ghost:hover{background:rgba(237,235,230,.1)}
 /* in a light section the button flips to black with white text */
 .mk-section--light .mk-btn{background:var(--mk-text);color:#FFFFFF}
 .mk-section--light .mk-btn:hover{background:#2A2A2E}
+.mk-section--light .mk-btn--ghost{background:transparent;color:var(--mk-text)}
+.mk-section--light .mk-btn--ghost:hover{background:#F2F2F3}
 
 /* Sections below the hero */
 /* position + background: later sections paint over anything that spills out of earlier ones (the examples strip) */
@@ -78,4 +84,19 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 @media (max-width: 900px){
   .mk-section{padding-top:88px;padding-bottom:88px}
   .mk-h2{font-size:clamp(36px,5.4vw,48px)}  /* grows on tablets instead of sitting at the phone size */
+}
+
+/* Contact + footer: one light panel, at least a screen tall, that slides over the nav.
+   z-index above the fixed nav (50), so the nav disappears behind the panel as it scrolls up */
+.mk-end{position:relative;z-index:60;min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF}
+.mk-end > footer{margin-top:auto}  /* any spare height goes above the footer, keeping the logo on the bottom edge */
+
+
+/* Opening of an inner page (Work with us, About, Privacy): big display headline, grey subhead */
+.mk-intro{padding-top:96px;padding-bottom:112px}
+.mk-intro h1{font:400 clamp(40px,5vw,72px)/.94 var(--mk-display);letter-spacing:0;margin:0 0 28px;color:var(--mk-text);max-width:1000px;text-wrap:balance}
+.mk-intro .mk-lead{max-width:680px}
+.mk-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+@media (max-width: 900px){
+  .mk-intro{padding-top:56px;padding-bottom:80px}
 }

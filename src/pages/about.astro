@@ -1,0 +1,93 @@
+---
+// About: why Marketann exists, where it's heading, who's behind it, and DeepTechDiary.
+// Linked from the nav, the footer and the Work with us page.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="About | Marketann"
+  description="Helping brands stay recognisable as AI makes more of what we see."
+>
+  <Header />
+  <main id="top">
+    <div class="mk-wrap mk-intro">
+      <h1>We think AI should make brands stronger, not more alike</h1>
+    </div>
+
+    <section class="mk-section" aria-labelledby="why-started">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="why-started">Why we started</h2>
+        <p class="mk-lead">We’ve spent our careers building brands and working inside AI. We watched it change how every marketing team works, and we watched the work start to look the same. Brands spend years becoming recognisable, and we didn’t think AI should undo that. So we started building the structure AI was missing.</p>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="heading">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="heading">Where we’re heading</h2>
+        <p class="mk-lead">Quadrado is the first of the tools we’re building to keep brands recognisable. It starts with how your brand looks, and how it sounds comes next.</p>
+      </div>
+    </section>
+
+    <section class="mk-section mk-section--light" aria-labelledby="who">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="who">Who we are</h2>
+        <div class="who">
+          <p class="mk-lead">We’re a team of brand, design and AI people.</p>
+          <div class="person">
+            <img class="photo" src="/images/paru.jpg" alt="Paru Tanna" width="600" height="600" loading="lazy" decoding="async" />
+            <div>
+              <h3>Paru Tanna</h3>
+              <p class="role">CEO and founder</p>
+              <p>She works in AI, close to the people building it, and has spent her career in product marketing and go-to-market at tech companies.</p>
+              <a class="ext" href="https://www.linkedin.com/in/paru-tanna-64457b62/" rel="noopener">Paru on LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-section mk-section--light follow" aria-labelledby="follow">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="follow">Follow along</h2>
+        <div>
+          <p class="mk-lead">Paru also runs DeepTechDiary, where she talks about AI honestly and brings people along with her.</p>
+          <a class="ext follow-link" href="https://www.instagram.com/deeptechdiary" rel="noopener">DeepTechDiary on Instagram</a>
+          <div class="mk-btns">
+            <a class="mk-btn" href="/#brand-check">Get my brand check</a>
+            <a class="mk-btn mk-btn--ghost" href="/#beta">Try Quadrado on my brand</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* heading on the left, text on the right */
+  .about-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:64px;align-items:start}
+  .about-row .mk-h2{margin:0}
+  .who{display:grid;gap:40px}
+  .person{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:start}
+  .photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;corner-shape:squircle;background:#E6E3DD}
+  /* plain text links with an arrow, in the body copy's colour */
+  .ext{display:inline-block;margin-top:14px;font:500 16px/1.4 var(--mk-font);color:var(--mk-text);text-underline-offset:4px}
+  .ext::after{content:" ↗";text-decoration:none}
+  .ext:hover{color:var(--mk-body)}
+  .follow-link{margin-top:18px}
+  .person h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 8px;color:var(--mk-text)}
+  .person p{font:400 16px/1.55 var(--mk-font);color:var(--mk-body);margin:0}
+  .person .role{font:500 14px/1.4 var(--mk-font);letter-spacing:.06em;text-transform:uppercase;color:var(--mk-text);margin:0 0 12px}
+  /* the two light sections run on as one panel */
+  .follow{padding-top:0}
+  @media (max-width: 900px){
+    .about-row{grid-template-columns:1fr;gap:20px}
+  }
+  @media (max-width: 480px){
+    .person{grid-template-columns:1fr}
+    .photo{width:140px}
+    .mk-btns .mk-btn{width:100%}
+  }
+</style>

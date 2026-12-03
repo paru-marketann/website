@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import WorkPoints from '../components/WorkPoints.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+
+// The opening explanation, shown rather than told: four things different teams made with AI for the
+// made-up YourBrand (ink, teal and sand), in one row, each with what slipped marked in coral and the
+// right version on a pinned slip. They are drawn in CSS below and land one after another when the row scrolls into view.
+
+// Small two-cell marks in Marketann's own warm colours (gold, amber, yellow), rounder than Quadrado's
+const G = '#F6C443', A = '#F09C3C', Y = '#FFD866';
+const marks = [
+  `<circle cx="14" cy="14" r="14" fill="${A}"/><rect x="28" y="0" width="28" height="28" fill="${G}"/>`,
+  `<path d="M0 28A28 28 0 0 1 28 0V28Z" fill="${G}"/><circle cx="42" cy="14" r="14" fill="${A}"/>`,
+  `<rect x="0" y="0" width="28" height="28" fill="${Y}"/><path d="M28 0A28 28 0 0 1 56 28H28Z" fill="${A}"/>`,
+];
+
+const changes = [
+  { title: 'Time back', body: 'Marketing stops being the brand police and gets back to the work it’s there for.' },
+  { title: 'Confidence', body: 'You can give everyone AI and trust what they create with it.' },
+  { title: 'A brand that stays yours', body: 'Everything your company puts out stays recognisable, whoever made it.' },
+];
+---
+
+<Base
+  title="Work with us | Marketann"
+  description="We help companies use AI everywhere and still look like themselves."
+>
+  <Header />
+  <main id="top">
+    <div class="mk-wrap mk-intro">
+      <h1>We help companies use AI everywhere and still look like themselves</h1>
+      <h2 class="drift-title">Every team makes things with AI now. <span>It gets close to your brand, but not exactly.</span></h2>
+      <ul class="desk" aria-label="Four things teams made with AI, each with what it got wrong">
+        <li class="piece-wrap pw--deck" style="--i:0">
+          <p class="cap"><b>Sales</b> Pitch deck</p>
+          <div class="piece deck" aria-hidden="true">
+            <span class="yb-logo mark">YourBrand</span>
+            <p class="deck-h">Plan less.<br>Ship more.</p>
+            <p class="deck-f">Q3 sales review</p>
+          </div>
+          <div class="fix fix--deck"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Logo stretched</span><span class="fix-k">Should be</span><span class="yb-logo">YourBrand</span></div>
+        </li>
+        <li class="piece-wrap pw--ad" style="--i:1">
+          <p class="cap"><b>HR</b> Job advert</p>
+          <div class="piece ad mark mark--in" aria-hidden="true">
+            <p class="ad-k">We’re hiring</p>
+            <p class="ad-h">Senior designer</p>
+            <span class="ad-b">Apply now</span>
+          </div>
+          <div class="fix fix--ad"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Colour nearly right</span><span class="chips" aria-hidden="true"><span class="chipc" style="background:#1FA39A"><i>Yours</i></span><span class="chipc" style="background:#5BBF9C"><i>AI’s</i></span></span></div>
+        </li>
+        <li class="piece-wrap pw--email" style="--i:2">
+          <p class="cap"><b>Product</b> Launch email</p>
+          <div class="piece email" aria-hidden="true">
+            <div class="email-top"><span class="yb-logo yb-logo--sm">YourBrand</span></div>
+            <div class="email-body">
+              <p class="email-h mark">Big news</p>
+              <i class="ln"></i><i class="ln"></i><i class="ln ln--s"></i>
+              <span class="email-b">See what’s new</span>
+            </div>
+          </div>
+          <div class="fix fix--email"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Wrong font</span><span class="fix-k">Should be</span><span class="fix-font">Big news</span></div>
+        </li>
+        <li class="piece-wrap pw--banner" style="--i:3">
+          <p class="cap"><b>Events</b> Banner</p>
+          <div class="piece banner" aria-hidden="true">
+            <p class="banner-h"><span class="squig">Unlock synergy at scale!</span></p>
+            <p class="banner-f">YourBrand Live</p>
+          </div>
+          <div class="fix fix--banner"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Doesn’t sound like you</span><span class="fix-k">Should sound like</span><span class="fix-voice">Come and say hello.</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <section class="mk-section" aria-labelledby="together-title">
+      <div class="mk-wrap">
+        <h2 class="mk-h2" id="together-title">What we do together</h2>
+        <WorkPoints />
+      </div>
+    </section>
+
+    <section class="mk-section mk-section--light" aria-labelledby="changes-title">
+      <div class="mk-wrap">
+        <h2 class="mk-h2" id="changes-title">What your company gets</h2>
+        <ul class="changes">
+          {changes.map((c, i) => (
+            <li>
+              <svg class="chg-mark" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" set:html={marks[i]} />
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="cred">We’ve spent our careers building brands and working inside AI. <a href="/about">More about us</a></p>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="starts-title">
+      <div class="mk-wrap">
+        <h2 class="mk-h2" id="starts-title">Start with a free brand check</h2>
+        <div class="starts">
+          <div class="starts-text">
+            <p class="starts-line">Send us a few things your teams have made with AI. We’ll mark them up, just like the ones at the top of this page, and talk you through what would help.</p>
+            <a class="mk-btn starts-btn" href="#contact">Book a brand check</a>
+          </div>
+          <!-- what someone gets back: a sample brand check for the made-up YourBrand -->
+          <div class="starts-piece" aria-hidden="true">
+            <p class="cap"><b>Your brand check</b> What you get back</p>
+            <div class="rc">
+              <div class="rc-top"><span class="rc-t">Brand check</span><span class="rc-for">for YourBrand</span></div>
+              <p class="rc-k">What we found</p>
+              <ul class="rc-l">
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Logo used three different ways</li>
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Two greens in use, only one is yours</li>
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Headlines in four different fonts</li>
+                <li><span class="rc-i rc-ok"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Tone of voice mostly right</li>
+                <li><span class="rc-i rc-ok"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Photos feel like you</li>
+              </ul>
+              <p class="rc-k">What would help most</p>
+              <p class="rc-help">Give every team the same brand kit inside the AI tools they already use.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mk-end">
+    <ContactForm heading="Tell us how your company uses AI today." />
+    <Footer />
+  </div>
+</Base>
+
+<script>
+  // The desk plays once: the pieces land one by one, each followed by its mark and correction slip.
+  // Without the script (or with reduced motion) everything is simply shown.
+  const desk = document.querySelector('.desk');
+  if (desk && 'IntersectionObserver' in window) {
+    desk.classList.add('js-anim');
+    void desk.offsetHeight; // let the hidden starting state render before it can be switched on
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      requestAnimationFrame(() => requestAnimationFrame(() => desk.classList.add('is-on')));
+    }, { threshold: 0.3 });
+    io.observe(desk);
+  }
+</script>
+
+<style>
+  /* Opening: the headline on its own, then a titled "desk" of four things AI made, each marked up like a proof */
+  .mk-intro{padding-bottom:96px}
+  .drift-title{font:500 clamp(24px,2.3vw,32px)/1.3 var(--mk-font);letter-spacing:-.015em;color:var(--mk-text);margin:120px 0 0;max-width:860px}
+  .drift-title span{color:var(--mk-muted)}
+  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;--gap:36px;--row:5.5556;--slots:3;list-style:none;margin:64px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:120px var(--gap);margin-bottom:60px}
+  /* every piece in a row is the same height: each takes width in proportion to its shape */
+  .piece-wrap{position:relative;margin:0;width:calc((100% - var(--slots) * var(--gap)) * var(--r) / var(--row))}
+  .piece{position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:visible}
+  .pw--deck,.pw--banner{--r:1.7778}
+  .pw--ad,.pw--email{--r:1}
+  /* the reviewer's marks */
+  .mark{outline:2px solid var(--mark);outline-offset:5px}
+  .mark--in{outline-offset:-10px}
+  .squig{text-decoration:underline wavy var(--mark);text-decoration-thickness:2px;text-underline-offset:8px}
+  .cap{margin:0 0 12px;font:400 15px/1.3 var(--mk-font);color:var(--mk-muted)}
+  .cap b{font-weight:500;color:var(--mk-text);margin-right:6px}
+  /* the correction slip pinned to each piece: the right version beside the wrong one */
+  .fix{position:absolute;z-index:2;background:#fff;padding:0 14px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:6px}
+  .fix-err{display:flex;align-items:center;gap:6px;margin:0 -14px 6px;padding:7px 12px 7px 8px;background:var(--mark);color:#fff;font:500 13px/1 var(--mk-font);white-space:nowrap}
+  .fix-x{width:14px;height:14px;flex:none}
+  .fix-k{font:500 11px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:#77777E}
+  .fix .yb-logo{font-size:20px}
+  .fix-font{font:400 26px/1 var(--mk-display);color:var(--ink)}
+  .fix-voice{font:400 20px/1.1 var(--mk-display);color:var(--ink);white-space:nowrap}
+  /* every slip is pinned the same way: hanging off the bottom right corner, so the mistake itself stays visible */
+  .fix{right:-18px;bottom:-84px;zoom:.85}
+  .fix--deck,.fix--email{transform:rotate(3deg)}
+  .fix--ad,.fix--banner{transform:rotate(-3deg)}
+  .fix--ad{padding-bottom:10px}
+  .chips{display:flex}
+  .chipc{width:62px;height:72px;display:flex;align-items:flex-end;padding:6px}
+  .chipc i{font:500 10px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  /* YourBrand: its wordmark and the four pieces */
+  .yb-logo{font:400 22px/1 var(--mk-display);color:var(--ink);display:inline-block;align-self:flex-start}
+  .deck .yb-logo{transform:scale(1.5,.6);transform-origin:0 50%}
+  .yb-logo--sm{font-size:15px;color:#fff}
+  .deck{aspect-ratio:16/9;background:var(--sand);padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between}
+  .deck-h{font:400 clamp(30px,3.6vw,52px)/.95 var(--mk-display);color:var(--ink);margin:0}
+  .deck-f{font:500 13px/1 var(--mk-font);color:var(--ink);opacity:.6;margin:0}
+  .ad{aspect-ratio:1/1;background:#5BBF9C;padding:12% 11%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .ad-k{font:500 13px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0}
+  .ad-h{font:400 clamp(24px,2.4vw,34px)/.95 var(--mk-display);color:var(--ink);margin:0}
+  .ad-b{align-self:flex-start;margin-top:8px;background:var(--ink);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
+  .email{background:#fff;aspect-ratio:1/1;overflow:hidden;display:flex;flex-direction:column}
+  .email-top{background:var(--ink);padding:14px 16px}
+  .email-body{flex:1;padding:22px 18px 24px;display:flex;flex-direction:column;gap:8px}
+  .email-h{font:400 clamp(26px,2.4vw,34px)/1.1 Georgia,"Times New Roman",serif;color:var(--ink);margin:0 0 10px;align-self:flex-start}
+  .ln{display:block;height:7px;background:#E6E3DC;border-radius:2px}
+  .ln--s{width:60%}
+  .email-b{align-self:flex-start;margin-top:auto;background:var(--teal);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
+  .banner{aspect-ratio:16/9;background:var(--ink);padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .banner-h{font:italic 400 clamp(20px,2vw,28px)/1.2 Georgia,"Times New Roman",serif;color:#fff;margin:0}
+  .banner-f{font:400 15px/1 var(--mk-display);color:var(--teal);margin:0}
+  /* when it scrolls into view: each piece lands, then its mark and correction slip appear (only when scripted and motion is welcome) */
+  @media (prefers-reduced-motion: no-preference){
+    /* hidden at once (no transition), then each part eases in with its own delay */
+    .desk.js-anim .piece-wrap{opacity:0;translate:0 24px}
+    .desk.js-anim .mark{outline-color:transparent}
+    .desk.js-anim .squig{text-decoration-color:transparent}
+    .desk.js-anim .fix{opacity:0;scale:.85}
+    .desk.js-anim.is-on .fix{opacity:1;scale:1;transition:opacity .3s,scale .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * .9s + .6s)}
+    .desk.js-anim.is-on .piece-wrap{opacity:1;translate:0 0;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .9s)}
+    .desk.js-anim.is-on .mark{outline-color:var(--mark);transition:outline-color .3s calc(var(--i) * .9s + .55s)}
+    .desk.js-anim.is-on .squig{text-decoration-color:var(--mark);transition:text-decoration-color .3s calc(var(--i) * .9s + .55s)}
+  }
+
+  /* How to start: one plain sentence and the button, beside one more marked-up piece */
+  .starts{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:80px;align-items:center;margin-top:48px}
+  .starts-line{font:500 clamp(26px,2.6vw,38px)/1.25 var(--mk-font);letter-spacing:-.02em;color:var(--mk-text);margin:0;max-width:720px}
+  .starts-piece{position:relative;width:100%;max-width:440px;justify-self:end}
+  /* the sample brand check: a white sheet listing what was found and what would help */
+  .rc{background:#fff;padding:28px 28px 30px;box-shadow:0 18px 40px rgba(0,0,0,.5);color:var(--ink)}
+  .rc-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+  .rc-t{font:400 26px/1 var(--mk-display)}
+  .rc-for{font:400 14px/1 var(--mk-font);color:#77777E}
+  .rc-k{font:500 11px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:#77777E;margin:20px 0 10px}
+  .rc-l{list-style:none;margin:0;padding:0}
+  .rc-l li{display:flex;align-items:center;gap:10px;font:400 15px/1.3 var(--mk-font);padding:7px 0;border-bottom:1px solid #ECEAE4}
+  .rc-i{flex:none;width:20px;height:20px;display:grid;place-items:center;background:var(--mark)}
+  .rc-ok{background:var(--teal)}
+  .rc-help{font:500 16px/1.4 var(--mk-font);margin:0}
+  /* smaller laptops: two and two, a little bigger */
+  @media (max-width: 1180px) and (min-width: 901px){
+    .desk{--gap:48px;--row:2.7778;--slots:1;max-width:1040px}
+    .fix{bottom:-48px;zoom:1}
+  }
+  @media (max-width: 900px){
+    .desk{display:grid;gap:56px;margin-top:40px}
+    .desk .piece-wrap{width:100%}
+    .fix{right:-6px;bottom:-40px;zoom:1}
+    .desk{gap:88px}
+    .fix-err{font-size:12px}
+    .fix-font{font-size:20px}.fix-voice{font-size:16px}
+    .chipc{width:48px;height:56px}
+  }
+  @media (max-width: 600px){
+    .drift-title{margin-top:72px}
+    .starts{grid-template-columns:1fr;gap:48px;margin-top:32px}
+    .starts-piece{max-width:none;justify-self:stretch}
+    .rc{padding:24px 22px 26px}
+  }
+    /* three rows divided by thin lines: Marketann's mark and the heading on the left, the line on the right */
+  .changes{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(0,0,0,.14)}
+  .changes li{display:grid;grid-template-columns:56px minmax(0,5fr) minmax(0,6fr);column-gap:24px;align-items:center;padding:36px 0;border-bottom:1px solid rgba(0,0,0,.14)}
+  .chg-mark{display:block}
+  .changes h3{font:500 clamp(26px,2.4vw,34px)/1.15 var(--mk-font);letter-spacing:-.02em;margin:0;color:var(--mk-text)}
+  .changes p{font:400 18px/1.55 var(--mk-font);color:var(--mk-body);margin:0;max-width:520px}
+  .cred a{color:var(--mk-text);text-underline-offset:4px;white-space:nowrap}
+  .cred a:hover{color:var(--mk-body)}
+  .cred{font:500 clamp(20px,1.7vw,24px)/1.35 var(--mk-font);letter-spacing:-.01em;color:var(--mk-text);margin:56px 0 0;max-width:620px}
+  .starts-btn{margin-top:40px}
+  @media (max-width: 900px){
+    .changes{margin-top:40px}
+    .changes li{grid-template-columns:56px 1fr;row-gap:12px;padding:28px 0}
+    .changes p{grid-column:2;font-size:17px}
+    .cred a{color:var(--mk-text);text-underline-offset:4px;white-space:nowrap}
+  .cred a:hover{color:var(--mk-body)}
+  .cred{margin-top:40px}
+  }
+</style>

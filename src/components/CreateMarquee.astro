@@ -6,6 +6,8 @@
 const items = [
   'website', 'deck', 'social', 'ad', 'email', 'report', 'sheet', 'card', 'banner', 'tee', 'video',
 ] as const;
+// Quadrado's seven brand colours, in palette order, for the squares on the labels
+const TAGS = ['#1EB3A1', '#B174D4', '#E8796C', '#3177DC', '#D5679C', '#35B5C0', '#8A84E4'];
 const labels: Record<(typeof items)[number], string> = {
   website: 'Website', deck: 'Pitch deck', social: 'Social post', ad: 'Paid social ad', email: 'Email',
   report: 'Annual report', sheet: 'Sales sheet', card: 'Business card', banner: 'Event signage',
@@ -17,9 +19,9 @@ const labels: Record<(typeof items)[number], string> = {
   <div class="mq-track">
     {[0, 1].map((copy) => (
       <ul class="mq-set" aria-hidden={copy === 1 ? 'true' : undefined}>
-        {items.map((k) => (
+        {items.map((k, i) => (
           <li class="mq-item">
-            <span class="mq-label">{labels[k]}</span>
+            <span class="mq-label" style={`--tag:${TAGS[i % TAGS.length]}`}>{labels[k]}</span>
             <div class:list={['ex', `ex-${k}`]}>
               {k === 'website' && (
                 <>
@@ -120,11 +122,12 @@ const labels: Record<(typeof items)[number], string> = {
     --ink:#1E2240; --coral:#F2603F; --teal:#1FA39A; --sand:#EFE6D6; --cream:#FAF6EE}
   .mq-track{display:flex;width:max-content;animation:mq-scroll 70s linear infinite}
   .mq-set{display:flex;align-items:flex-end;list-style:none;margin:0;padding:0}
-  .mq-item{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-right:28px}
+  .mq-item{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-right:28px}
   /* speech bubble: dark pill with a little tail pointing down at its example */
-  .mq-label{position:relative;font:500 13px/1 var(--mk-font);color:#FFFFFF;background:#0B0B0C;padding:8px 13px;border-radius:999px;margin-left:6px}
-  .mq-label::after{content:"";position:absolute;left:14px;bottom:-6px;width:12px;height:8px;background:inherit;
-    clip-path:polygon(0 0,100% 0,15% 100%)}
+  /* Quadrado tag (the strip sits in the Quadrado section): ink on white, a square of brand colour before it */
+  .mq-label{display:inline-flex;align-items:center;gap:7px;font:500 13px/18px "Instrument Sans","Helvetica Neue",Arial,sans-serif;color:#17181B;background:#FFFFFF;
+    border:1px solid #DDD7CE;padding:3px 12px 3px 10px;border-radius:999px}
+  .mq-label::before{content:"";width:8px;height:8px;flex:none;background:var(--tag,#1EB3A1)}
   @keyframes mq-scroll{to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion: reduce){ .mq-track{animation:none} }
   @media (max-width: 900px){ .mq{--tuck:18px;margin-top:72px} .mq-track{zoom:.72} }
