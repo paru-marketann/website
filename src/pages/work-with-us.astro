@@ -135,9 +135,9 @@ const changes = [
   .mk-intro{padding-bottom:96px}
   .drift-title{font:500 clamp(24px,2.3vw,32px)/1.3 var(--mk-font);letter-spacing:-.015em;color:var(--mk-text);margin:120px 0 0;max-width:860px}
   .drift-title span{color:var(--mk-muted)}
-  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;--gap:48px;--row:2.78;list-style:none;margin:64px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:120px var(--gap);max-width:1040px}
+  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;--gap:36px;--row:5.5556;--slots:3;list-style:none;margin:64px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:120px var(--gap);margin-bottom:60px}
   /* every piece in a row is the same height: each takes width in proportion to its shape */
-  .piece-wrap{position:relative;margin:0;width:calc((100% - var(--gap)) * var(--r) / var(--row))}
+  .piece-wrap{position:relative;margin:0;width:calc((100% - var(--slots) * var(--gap)) * var(--r) / var(--row))}
   .piece{position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:visible}
   .pw--deck,.pw--banner{--r:1.7778}
   .pw--ad,.pw--email{--r:1}
@@ -156,7 +156,7 @@ const changes = [
   .fix-font{font:400 26px/1 var(--mk-display);color:var(--ink)}
   .fix-voice{font:400 20px/1.1 var(--mk-display);color:var(--ink);white-space:nowrap}
   /* every slip is pinned the same way: hanging off the bottom right corner, so the mistake itself stays visible */
-  .fix{right:-18px;bottom:-48px}
+  .fix{right:-18px;bottom:-84px;zoom:.85}
   .fix--deck,.fix--email{transform:rotate(3deg)}
   .fix--ad,.fix--banner{transform:rotate(-3deg)}
   .fix--ad{padding-bottom:10px}
@@ -202,12 +202,15 @@ const changes = [
   .first li{border-top:1px solid var(--mk-line);padding-top:20px}
   .first-n{display:block;font:400 28px/1 var(--mk-display);color:var(--mk-gold);margin-bottom:14px}
   .first p{font:400 17px/1.5 var(--mk-font);color:var(--mk-body);margin:0}
+  /* smaller laptops: two and two, a little bigger */
+  @media (max-width: 1180px) and (min-width: 901px){
+    .desk{--gap:48px;--row:2.7778;--slots:1;max-width:1040px}
+    .fix{bottom:-48px;zoom:1}
+  }
   @media (max-width: 900px){
     .desk{display:grid;gap:56px;margin-top:40px}
-    .pw--deck,.pw--banner{width:100%}
-    .pw--ad{width:62%;margin-left:8%}
-    .pw--email{width:70%;margin-left:auto}
-    .fix{right:-6px;bottom:-40px}
+    .desk .piece-wrap{width:100%}
+    .fix{right:-6px;bottom:-40px;zoom:1}
     .desk{gap:88px}
     .fix-err{font-size:12px}
     .fix-font{font-size:20px}.fix-voice{font-size:16px}
