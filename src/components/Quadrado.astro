@@ -6,7 +6,7 @@
 import WaitlistForm from './WaitlistForm.astro';
 import CreateMarquee from './CreateMarquee.astro';
 
-// Two touching Quadrado cells per row (28px squares): arc + square, arc + triangle, square + arc.
+// Two touching Quadrado cells per row (28px squares): arc + square, arc + triangle, triangle + arc, square + arc.
 const S = 28;
 const cell = (k: string, x: number, r: number, c: string) => {
   const d = k === 'sq' ? `M${x} 0h${S}v${S}h-${S}Z` : k === 'arc' ? `M${x} ${S}V0A${S} ${S} 0 0 1 ${x + S} ${S}Z` : `M${x} 0L${x + S} ${S}H${x}Z`;
@@ -15,29 +15,29 @@ const cell = (k: string, x: number, r: number, c: string) => {
 const marks = [
   cell('arc', 0, 0, '#1EB3A1') + cell('sq', S, 0, '#8A84E4'),
   cell('arc', 0, 3, '#3177DC') + cell('tri', S, 1, '#35B5C0'),
+  cell('tri', 0, 3, '#D5679C') + cell('arc', S, 0, '#2067CB'),
   cell('sq', 0, 0, '#B174D4') + cell('arc', S, 1, '#E8796C'),
 ];
 
 const steps = [
   {
     title: 'Confidence',
-    body: 'Everything Quadrado makes comes from your own brand book, so you know it looks like you and nobody else.',
+    body: 'Everything comes from your own brand book, so it looks like you and nobody else, every time.',
   },
   {
     title: 'Time back',
-    body: 'Your brand is built in from the start, so you spend much less time going round in circles with AI to get something right.',
+    body: 'Brief it in the morning, ship it the same day. No more going round in circles with AI.',
+  },
+  {
+    title: 'Money saved',
+    body: 'No agency retainers or freelance fees for everyday work.',
   },
   {
     title: 'Ownership',
-    body: 'AI does more of the making, and you’re still the one who owns your brand and decides where it goes.',
+    body: 'Your brand and marketing teams stay in charge, in-house. AI does the making, you make the calls.',
   },
 ] as const;
 
-const benefits = [
-  { title: 'Faster', body: 'Brief it in the morning, ship it the same day. No weeks of back-and-forth.' },
-  { title: 'Cheaper', body: 'Stop paying agency retainers and freelance fees for everyday collateral.' },
-  { title: 'Consistently high quality', body: 'It knows your guidelines and what you want, so every piece comes out better than a rushed freelance job.' },
-];
 ---
 
 <section class="mk-section mk-section--light how qd" id="quadrado" aria-labelledby="how-title">
@@ -96,19 +96,8 @@ const benefits = [
     </ol>
 
     <div class="create">
-      <div class="create-copy">
-        <h3>Create anything</h3>
-        <p class="qd-lead">From a landing page to an event banner, build whatever you need, to your brand guidelines. You stay in the director’s chair, shaping the idea and making the calls, while the production takes care of itself.</p>
-        <p class="qd-lead">That puts your brand and marketing teams in charge, in-house. No waiting on an agency for collateral, and no calling in an outside developer to update the website.</p>
-      </div>
-      <ul class="benefits">
-        {benefits.map((b) => (
-          <li>
-            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <div><b>{b.title}</b><span>{b.body}</span></div>
-          </li>
-        ))}
-      </ul>
+      <h3>Create anything</h3>
+      <p class="qd-lead">From a landing page to an event banner to an update on your website, build whatever you need without calling anyone in.</p>
     </div>
   </div>
   <CreateMarquee />
@@ -190,20 +179,14 @@ const benefits = [
   /* benefits: open editorial rows between hairlines, a two-cell mark, a big heading and the copy alongside */
   .steps{list-style:none;margin:72px 0 0;padding:0;border-top:1px solid var(--mk-line)}
   .step{border-bottom:1px solid var(--mk-line);padding:40px 0}
-  .step-text{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  .step-text{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;min-height:60px}  /* two lines of copy, so a one-line row is as tall as the rest */
   .step-mark{display:block;margin-top:10px}
   .step h3{font:500 48px/48px var(--q-font);letter-spacing:-.03em;margin:0;color:var(--mk-text)}
   .step p{font:400 18px/28px var(--q-font);color:var(--mk-body);margin:0;padding-top:4px;max-width:46ch}
 
-  /* copy on the left, benefits as a ticked list on the right */
-  .create{margin-top:160px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:88px;align-items:start}
+  /* a short closing line before the examples strip */
+  .create{margin-top:120px;max-width:720px}
   .create h3{font:500 clamp(36px,3.6vw,52px)/1 var(--q-font);letter-spacing:-.035em;margin:0 0 14px;color:var(--mk-text)}
-  .create-copy{display:grid;gap:20px}
-  .benefits{list-style:none;margin:0;padding:68px 0 0;display:grid;gap:28px}  /* top padding drops the ticks level with the copy, below the heading */
-  .benefits li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start}
-  .tick{width:28px;height:28px;color:var(--q-mint-dark)}
-  .benefits b{display:block;font:500 18px/1.25 var(--q-font);color:var(--mk-text);margin:3px 0 4px}
-  .benefits span{font:400 15px/1.5 var(--q-font);color:var(--mk-body)}
   /* the examples strip runs to the very bottom of the section and tucks under the dark section below */
   .how{padding-bottom:0}
 
@@ -220,8 +203,7 @@ const benefits = [
     .step h3{font-size:36px;line-height:40px;margin-bottom:12px}
     .step p{font-size:17px;line-height:27px;padding:0}
     .qd-film{margin-top:56px}
-    .create{margin-top:96px;grid-template-columns:1fr;gap:40px}
-    .benefits{padding-top:0;gap:24px}
+    .create{margin-top:88px}
     .create h3{font-size:clamp(34px,6vw,46px)}
   }
 </style>
