@@ -33,24 +33,25 @@ const changes = [
       <h2 class="drift-title">Every team makes things with AI now. <span>It gets close to your brand, but not exactly.</span></h2>
       <ul class="desk" aria-label="Four things teams made with AI, each with what it got wrong">
         <li class="piece-wrap pw--deck" style="--i:0">
+          <p class="cap"><b>Sales</b> Pitch deck</p>
           <div class="piece deck" aria-hidden="true">
             <span class="yb-logo mark">YourBrand</span>
             <p class="deck-h">Plan less.<br>Ship more.</p>
             <p class="deck-f">Q3 sales review</p>
           </div>
-          <div class="fix fix--deck" aria-hidden="true"><span class="fix-k">Should be</span><span class="yb-logo">YourBrand</span></div>
-          <p class="note"><b>Logo stretched</b><span>Sales · Pitch deck</span></p>
+          <div class="fix fix--deck"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Logo stretched</span><span class="fix-k">Should be</span><span class="yb-logo">YourBrand</span></div>
         </li>
         <li class="piece-wrap pw--ad" style="--i:1">
+          <p class="cap"><b>HR</b> Job advert</p>
           <div class="piece ad mark mark--in" aria-hidden="true">
             <p class="ad-k">We’re hiring</p>
             <p class="ad-h">Senior designer</p>
             <span class="ad-b">Apply now</span>
           </div>
-          <div class="fix fix--ad" aria-hidden="true"><span class="chipc" style="background:#1FA39A"><i>Yours</i></span><span class="chipc" style="background:#5BBF9C"><i>AI’s</i></span></div>
-          <p class="note"><b>Colour nearly right</b><span>HR · Job advert</span></p>
+          <div class="fix fix--ad"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Colour nearly right</span><span class="chips" aria-hidden="true"><span class="chipc" style="background:#1FA39A"><i>Yours</i></span><span class="chipc" style="background:#5BBF9C"><i>AI’s</i></span></span></div>
         </li>
         <li class="piece-wrap pw--email" style="--i:2">
+          <p class="cap"><b>Product</b> Launch email</p>
           <div class="piece email" aria-hidden="true">
             <div class="email-top"><span class="yb-logo yb-logo--sm">YourBrand</span></div>
             <div class="email-body">
@@ -59,16 +60,15 @@ const changes = [
               <span class="email-b">See what’s new</span>
             </div>
           </div>
-          <div class="fix fix--email" aria-hidden="true"><span class="fix-k">Should be</span><span class="fix-font">Big news</span></div>
-          <p class="note"><b>Wrong font</b><span>Product · Launch email</span></p>
+          <div class="fix fix--email"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Wrong font</span><span class="fix-k">Should be</span><span class="fix-font">Big news</span></div>
         </li>
         <li class="piece-wrap pw--banner" style="--i:3">
+          <p class="cap"><b>Events</b> Banner</p>
           <div class="piece banner" aria-hidden="true">
             <p class="banner-h"><span class="squig">Unlock synergy at scale!</span></p>
             <p class="banner-f">YourBrand Live</p>
           </div>
-          <div class="fix fix--banner" aria-hidden="true"><span class="fix-k">Should sound like</span><span class="fix-voice">Come and say hello.</span></div>
-          <p class="note"><b>Doesn’t sound like you</b><span>Events · Banner</span></p>
+          <div class="fix fix--banner"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Doesn’t sound like you</span><span class="fix-k">Should sound like</span><span class="fix-voice">Come and say hello.</span></div>
         </li>
       </ul>
     </div>
@@ -115,7 +115,7 @@ const changes = [
 </Base>
 
 <script>
-  // The desk plays once: the pieces land one by one, each followed by its mark and note.
+  // The desk plays once: the pieces land one by one, each followed by its mark and correction slip.
   // Without the script (or with reduced motion) everything is simply shown.
   const desk = document.querySelector('.desk');
   if (desk && 'IntersectionObserver' in window) {
@@ -135,29 +135,32 @@ const changes = [
   .mk-intro{padding-bottom:96px}
   .drift-title{font:500 clamp(24px,2.3vw,32px)/1.3 var(--mk-font);letter-spacing:-.015em;color:var(--mk-text);margin:120px 0 0;max-width:860px}
   .drift-title span{color:var(--mk-muted)}
-  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;list-style:none;margin:56px 0 0;padding:0;position:relative;height:690px}
+  .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;list-style:none;margin:56px 0 0;padding:0;position:relative;height:660px}
   .piece-wrap{position:absolute;margin:0}
   .piece{position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:visible}
-  .pw--deck{left:0;top:24px;width:46%;transform:rotate(-1.5deg)}
-  .pw--banner{left:30%;top:452px;width:38%;transform:rotate(1.2deg)}
-  .pw--ad{left:51%;top:0;width:21%;transform:rotate(2deg)}
-  .pw--email{left:77%;top:56px;width:23%;transform:rotate(-1deg)}
+  .pw--deck{left:0;top:30px;width:46%}
+  .pw--banner{left:30%;top:430px;width:38%}
+  .pw--ad{left:51%;top:0;width:21%}
+  .pw--email{left:77%;top:60px;width:23%}
   /* the reviewer's marks */
   .mark{outline:2px solid var(--mark);outline-offset:5px}
   .mark--in{outline-offset:-10px}
   .squig{text-decoration:underline wavy var(--mark);text-decoration-thickness:2px;text-underline-offset:8px}
-  .note{margin:18px 0 0;padding-left:16px;border-left:2px solid var(--mark);font:400 14px/1.35 var(--mk-font);color:var(--mk-muted)}
-  .note b{display:flex;align-items:center;gap:6px;font-weight:500;font-size:17px;color:var(--mk-text);margin-bottom:2px}
+  .cap{margin:0 0 12px;font:400 15px/1.3 var(--mk-font);color:var(--mk-muted)}
+  .cap b{font-weight:500;color:var(--mk-text);margin-right:6px}
   /* the correction slip pinned to each piece: the right version beside the wrong one */
-  .fix{position:absolute;z-index:2;background:#fff;padding:10px 14px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--mark)}
+  .fix{position:absolute;z-index:2;background:#fff;padding:0 14px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:6px}
+  .fix-err{display:flex;align-items:center;gap:6px;margin:0 -14px 6px;padding:7px 12px 7px 8px;background:var(--mark);color:#fff;font:500 13px/1 var(--mk-font);white-space:nowrap}
+  .fix-x{width:14px;height:14px;flex:none}
   .fix-k{font:500 11px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:#77777E}
   .fix .yb-logo{font-size:20px}
   .fix-font{font:400 26px/1 var(--mk-display);color:var(--ink)}
   .fix-voice{font:400 20px/1.1 var(--mk-display);color:var(--ink);white-space:nowrap}
-  .fix--deck{left:38%;top:-26px;transform:rotate(3deg)}
+  .fix--deck{left:44%;top:6%;transform:rotate(3deg)}
   .fix--email{right:-14px;top:30%;transform:rotate(4deg)}
-  .fix--banner{right:-18px;top:-34px;transform:rotate(-3deg)}
-  .fix--ad{right:-26px;top:-22px;transform:rotate(-5deg);flex-direction:row;gap:0;padding:8px;border-top:0}
+  .fix--banner{right:-18px;bottom:-30px;transform:rotate(-3deg)}
+  .fix--ad{right:-26px;top:14%;transform:rotate(-4deg);padding-bottom:10px}
+  .chips{display:flex}
   .chipc{width:62px;height:72px;display:flex;align-items:flex-end;padding:6px}
   .chipc i{font:500 10px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff}
   /* YourBrand: its wordmark and the four pieces */
@@ -181,19 +184,17 @@ const changes = [
   .banner{aspect-ratio:3/1;background:var(--ink);padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:20px}
   .banner-h{font:italic 400 clamp(20px,2vw,28px)/1.2 Georgia,"Times New Roman",serif;color:#fff;margin:0}
   .banner-f{font:400 15px/1 var(--mk-display);color:var(--teal);margin:0}
-  /* when it scrolls into view: each piece lands, then its mark and note appear (only when scripted and motion is welcome) */
+  /* when it scrolls into view: each piece lands, then its mark and correction slip appear (only when scripted and motion is welcome) */
   @media (prefers-reduced-motion: no-preference){
     /* hidden at once (no transition), then each part eases in with its own delay */
     .desk.js-anim .piece-wrap{opacity:0;translate:0 24px}
     .desk.js-anim .mark{outline-color:transparent}
     .desk.js-anim .squig{text-decoration-color:transparent}
-    .desk.js-anim .note{opacity:0;translate:-8px 0}
     .desk.js-anim .fix{opacity:0;scale:.85}
     .desk.js-anim.is-on .fix{opacity:1;scale:1;transition:opacity .3s,scale .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * .9s + .6s)}
     .desk.js-anim.is-on .piece-wrap{opacity:1;translate:0 0;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .9s)}
     .desk.js-anim.is-on .mark{outline-color:var(--mark);transition:outline-color .3s calc(var(--i) * .9s + .55s)}
     .desk.js-anim.is-on .squig{text-decoration-color:var(--mark);transition:text-decoration-color .3s calc(var(--i) * .9s + .55s)}
-    .desk.js-anim.is-on .note{opacity:1;translate:0 0;transition:opacity .4s,translate .4s;transition-delay:calc(var(--i) * .9s + .75s)}
   }
 
   /* How to start: three short numbered steps in a row */
@@ -208,10 +209,11 @@ const changes = [
     .pw--ad{width:62%;margin-left:8%}
     .pw--email{width:70%;margin-left:auto}
     .pw--email{order:3}.pw--banner{order:4}
-    .fix--deck{left:auto;right:-6px;top:-22px}
+    .fix--deck{left:auto;right:-6px;top:auto;bottom:-26px}
     .fix--email{right:-8px}
-    .fix--banner{right:-6px;top:-30px}
-    .fix--ad{right:-40px;top:-18px}
+    .fix--banner{right:-6px}
+    .fix--ad{right:-48px}
+    .fix-err{font-size:12px}
     .fix-font{font-size:20px}.fix-voice{font-size:16px}
     .chipc{width:48px;height:56px}
   }
