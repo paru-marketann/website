@@ -38,6 +38,7 @@ const changes = [
             <p class="deck-h">Plan less.<br>Ship more.</p>
             <p class="deck-f">Q3 sales review</p>
           </div>
+          <div class="fix fix--deck" aria-hidden="true"><span class="fix-k">Should be</span><span class="yb-logo">YourBrand</span></div>
           <p class="note"><b>Logo stretched</b><span>Sales · Pitch deck</span></p>
         </li>
         <li class="piece-wrap pw--ad" style="--i:1">
@@ -46,7 +47,8 @@ const changes = [
             <p class="ad-h">Senior designer</p>
             <span class="ad-b">Apply now</span>
           </div>
-          <p class="note"><b><i class="sw" style="background:#1FA39A" title="Yours"></i><i class="sw" style="background:#4DB59A" title="AI’s"></i>Colour nearly right</b><span>HR · Job advert</span></p>
+          <div class="fix fix--ad" aria-hidden="true"><span class="chipc" style="background:#1FA39A"><i>Yours</i></span><span class="chipc" style="background:#5BBF9C"><i>AI’s</i></span></div>
+          <p class="note"><b>Colour nearly right</b><span>HR · Job advert</span></p>
         </li>
         <li class="piece-wrap pw--email" style="--i:2">
           <div class="piece email" aria-hidden="true">
@@ -57,6 +59,7 @@ const changes = [
               <span class="email-b">See what’s new</span>
             </div>
           </div>
+          <div class="fix fix--email" aria-hidden="true"><span class="fix-k">Should be</span><span class="fix-font">Big news</span></div>
           <p class="note"><b>Wrong font</b><span>Product · Launch email</span></p>
         </li>
         <li class="piece-wrap pw--banner" style="--i:3">
@@ -64,6 +67,7 @@ const changes = [
             <p class="banner-h"><span class="squig">Unlock synergy at scale!</span></p>
             <p class="banner-f">YourBrand Live</p>
           </div>
+          <div class="fix fix--banner" aria-hidden="true"><span class="fix-k">Should sound like</span><span class="fix-voice">Come and say hello.</span></div>
           <p class="note"><b>Doesn’t sound like you</b><span>Events · Banner</span></p>
         </li>
       </ul>
@@ -144,8 +148,18 @@ const changes = [
   .squig{text-decoration:underline wavy var(--mark);text-decoration-thickness:2px;text-underline-offset:8px}
   .note{margin:18px 0 0;padding-left:16px;border-left:2px solid var(--mark);font:400 14px/1.35 var(--mk-font);color:var(--mk-muted)}
   .note b{display:flex;align-items:center;gap:6px;font-weight:500;font-size:17px;color:var(--mk-text);margin-bottom:2px}
-  .sw{display:inline-block;width:14px;height:14px}
-  .sw + .sw{margin-right:6px}
+  /* the correction slip pinned to each piece: the right version beside the wrong one */
+  .fix{position:absolute;z-index:2;background:#fff;padding:10px 14px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--mark)}
+  .fix-k{font:500 11px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:#77777E}
+  .fix .yb-logo{font-size:20px}
+  .fix-font{font:400 26px/1 var(--mk-display);color:var(--ink)}
+  .fix-voice{font:400 20px/1.1 var(--mk-display);color:var(--ink);white-space:nowrap}
+  .fix--deck{left:38%;top:-26px;transform:rotate(3deg)}
+  .fix--email{right:-14px;top:30%;transform:rotate(4deg)}
+  .fix--banner{right:-18px;top:-34px;transform:rotate(-3deg)}
+  .fix--ad{right:-26px;top:-22px;transform:rotate(-5deg);flex-direction:row;gap:0;padding:8px;border-top:0}
+  .chipc{width:62px;height:72px;display:flex;align-items:flex-end;padding:6px}
+  .chipc i{font:500 10px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff}
   /* YourBrand: its wordmark and the four pieces */
   .yb-logo{font:400 22px/1 var(--mk-display);color:var(--ink);display:inline-block;align-self:flex-start}
   .deck .yb-logo{transform:scale(1.5,.6);transform-origin:0 50%}
@@ -153,7 +167,7 @@ const changes = [
   .deck{aspect-ratio:16/9;background:var(--sand);padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between}
   .deck-h{font:400 clamp(30px,3.6vw,52px)/.95 var(--mk-display);color:var(--ink);margin:0}
   .deck-f{font:500 13px/1 var(--mk-font);color:var(--ink);opacity:.6;margin:0}
-  .ad{aspect-ratio:4/5;background:#4DB59A;padding:12% 11%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .ad{aspect-ratio:4/5;background:#5BBF9C;padding:12% 11%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
   .ad-k{font:500 13px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0}
   .ad-h{font:400 clamp(24px,2.4vw,34px)/.95 var(--mk-display);color:var(--ink);margin:0}
   .ad-b{align-self:flex-start;margin-top:8px;background:var(--ink);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
@@ -174,6 +188,8 @@ const changes = [
     .desk.js-anim .mark{outline-color:transparent}
     .desk.js-anim .squig{text-decoration-color:transparent}
     .desk.js-anim .note{opacity:0;translate:-8px 0}
+    .desk.js-anim .fix{opacity:0;scale:.85}
+    .desk.js-anim.is-on .fix{opacity:1;scale:1;transition:opacity .3s,scale .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * .9s + .6s)}
     .desk.js-anim.is-on .piece-wrap{opacity:1;translate:0 0;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .9s)}
     .desk.js-anim.is-on .mark{outline-color:var(--mark);transition:outline-color .3s calc(var(--i) * .9s + .55s)}
     .desk.js-anim.is-on .squig{text-decoration-color:var(--mark);transition:text-decoration-color .3s calc(var(--i) * .9s + .55s)}
@@ -192,6 +208,12 @@ const changes = [
     .pw--ad{width:62%;margin-left:8%}
     .pw--email{width:70%;margin-left:auto}
     .pw--email{order:3}.pw--banner{order:4}
+    .fix--deck{left:auto;right:-6px;top:-22px}
+    .fix--email{right:-8px}
+    .fix--banner{right:-6px;top:-30px}
+    .fix--ad{right:-40px;top:-18px}
+    .fix-font{font-size:20px}.fix-voice{font-size:16px}
+    .chipc{width:48px;height:56px}
   }
   @media (max-width: 600px){
     .drift-title{margin-top:72px}
