@@ -2,10 +2,15 @@
 // Waitlist signup. POSTs JSON { form: 'beta', email } to PUBLIC_FORM_ENDPOINT (the Formspree
 // form shared with the contact form). While that is unset the form only shows the thank-you and
 // stores nothing. On success, ticker tape bursts out from behind the form and the thank-you pops
-// up in a speech bubble under it.
+// up in a speech bubble under it. The wrapper is the #beta anchor: "Join the beta" links elsewhere on the
+// site point at /#beta, and arriving there puts the cursor in the email field.
+interface Props {
+  note?: string;
+}
+const { note = 'Early access for a small group of teams.' } = Astro.props;
 ---
 
-<div class="wl">
+<div class="wl" id="beta">
   <!-- the ticker tape is drawn here, behind the form, and spills well past it -->
   <canvas class="wl-burst" id="wl-burst" aria-hidden="true"></canvas>
   <form class="mk-form" id="mk-form" novalidate data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT ?? ''}>
@@ -14,10 +19,10 @@
     <button class="mk-btn" type="submit">Join the beta</button>
   </form>
 </div>
-<p class="mk-note" id="mk-note" aria-live="polite">Early access for a small group of teams.</p>
+<p class="mk-note" id="mk-note" aria-live="polite">{note}</p>
 
 <style>
-  .wl{position:relative;isolation:isolate;max-width:500px}  /* isolate: the canvas sits behind the form, above the page */
+  .wl{position:relative;isolation:isolate;max-width:500px;scroll-margin-top:160px}  /* scroll-margin: clear of the nav when jumped to */  /* isolate: the canvas sits behind the form, above the page */
   .wl-burst{position:absolute;z-index:-1;pointer-events:none;left:-240px;top:-280px;width:calc(100% + 480px);height:calc(100% + 560px)}
   .mk-form{display:flex;align-items:center;gap:8px;max-width:500px;background:var(--mk-field);border:1px solid var(--mk-line);border-radius:999px;padding:6px;transition:border-color .2s}
   .mk-form:focus-within{border-color:#55555C}
@@ -137,6 +142,17 @@
     };
     requestAnimationFrame(frame);
   };
+
+  // Arriving at #beta (from a "Join the beta" link): put the cursor in the email field. preventScroll
+  // leaves the smooth scroll to the anchor alone.
+  const focusIfBeta = () => { if (location.hash === '#beta') input.focus({ preventScroll: true }); };
+  focusIfBeta();
+  window.addEventListener('hashchange', focusIfBeta);
+  // a link to #beta clicked while already there doesn't change the hash, so catch the click too
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('a[href$="#beta"]');
+    if (a) window.setTimeout(focusIfBeta, 0);
+  });
 
   // clear an error as soon as the email is edited
   input.addEventListener('input', () => {

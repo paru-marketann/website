@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import WorkPoints from '../components/WorkPoints.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+
+const changes = [
+  { title: 'Time back', body: 'Marketing stops being the brand police and gets back to the work it’s there for.' },
+  { title: 'Confidence', body: 'You can give everyone AI and trust what they create with it.' },
+  { title: 'A brand that stays yours', body: 'Everything your company puts out stays recognisable, whoever made it.' },
+];
+---
+
+<Base
+  title="Work with us | Marketann"
+  description="We help companies use AI everywhere and still look like themselves."
+>
+  <Header />
+  <main id="top">
+    <div class="mk-wrap mk-intro">
+      <h1>We help companies use AI everywhere and still look like themselves</h1>
+      <p class="mk-lead">Marketing isn’t the only team creating with AI any more. Even when the tools have your brand loaded, they fill the gaps with guesses, so the work comes out close to your brand rather than exactly it.</p>
+    </div>
+
+    <section class="mk-section" aria-labelledby="together-title">
+      <div class="mk-wrap">
+        <h2 class="mk-h2" id="together-title">What we do together</h2>
+        <WorkPoints />
+      </div>
+    </section>
+
+    <section class="mk-section mk-section--light" aria-labelledby="changes-title">
+      <div class="mk-wrap">
+        <h2 class="mk-h2" id="changes-title">What changes</h2>
+        <p class="mk-lead">AI is already part of how every company creates. The companies that stand out over the next few years will be the ones using it everywhere and still looking like themselves.</p>
+        <ul class="changes">
+          {changes.map((c) => (
+            <li>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </li>
+          ))}
+        </ul>
+        {/* TODO(Paru): once the About page goes live, end this line with: <a href="/about">More about us</a> */}
+        <p class="cred">We’ve spent our careers building brands and working inside AI.</p>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="starts-title">
+      <div class="mk-wrap">
+        <h2 class="mk-h2" id="starts-title">How it starts</h2>
+        <p class="mk-lead">It starts with a conversation about your brand and how your company uses AI. From there, we’ll suggest what would help most.</p>
+        <a class="mk-btn starts-btn" href="#contact">Talk to us</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="mk-end">
+    <ContactForm heading="Tell us how your company uses AI today." />
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  /* the same grey cards as the Quadrado section on the homepage, text only */
+  .changes{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .changes li{background:#F2F2F3;border-radius:24px;corner-shape:squircle;padding:32px 28px 36px}
+  .changes h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 12px;color:var(--mk-text)}
+  .changes p{font:400 16px/1.55 var(--mk-font);color:var(--mk-body);margin:0}
+  .cred{font:500 clamp(20px,1.7vw,24px)/1.35 var(--mk-font);letter-spacing:-.01em;color:var(--mk-text);margin:56px 0 0;max-width:620px}
+  .starts-btn{margin-top:40px}
+  @media (max-width: 900px){
+    .changes{grid-template-columns:1fr;margin-top:40px;gap:16px}
+    .cred{margin-top:40px}
+  }
+</style>

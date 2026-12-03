@@ -1,6 +1,13 @@
 ---
 import Logo from './Logo.astro';
 
+// On the homepage the links jump within the page; elsewhere they go back to it.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const onHome = path === '/';
+const home = onHome ? '' : '/';
+// pages with their own contact form keep Contact on the page
+const hasContact = onHome || path === '/work-with-us';
+
 // Displacement map for the glass edge refraction: red = sideways shift, green = vertical shift,
 // 50% = no shift. The shift ramps up towards the edges, so the page behind bends like a lens rim.
 const refractionMap = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -15,11 +22,13 @@ const refractionMap = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http
 <header class="mk-head" id="mk-head">
   <div class="mk-head-fix">
   <div class="mk-bar">
-    <a class="mk-logo" href="#top" aria-label="Marketann"><Logo /></a>
+    <a class="mk-logo" href={onHome ? '#top' : '/'} aria-label="Marketann home"><Logo /></a>
     <nav class="mk-nav" aria-label="Main">
-      <a class="mk-link" href="#how-it-works">How it works</a>
-      <a class="mk-link" href="#why-us">Why us</a>
-      <a class="mk-contact" href="#contact">Contact</a>
+      <a class="mk-link" href="/work-with-us" aria-current={path === '/work-with-us' ? 'page' : undefined}>Work with us</a>
+      <a class="mk-link" href={`${home}#quadrado`}>Quadrado</a>
+      {/* TODO(Paru): add the About link here once the About page can go live:
+          <a class="mk-link" href="/about" aria-current={path === '/about' ? 'page' : undefined}>About</a> */}
+      <a class="mk-contact" href={hasContact ? '#contact' : '/#contact'}>Contact</a>
     </nav>
   </div>
   </div>
@@ -62,7 +71,7 @@ const refractionMap = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http
   .mk-nav{display:flex;align-items:center;gap:32px}
   .mk-link{font:500 15px var(--mk-font);text-decoration:none;color:var(--mk-body);transition:color .35s ease}
   .is-scrolled .mk-link{color:rgba(237,235,230,.82)}
-  .mk-link:hover{color:var(--mk-text)}
+  .mk-link:hover, .mk-link[aria-current]{color:var(--mk-text)}
   .mk-contact{font:700 13px var(--mk-font);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:var(--mk-bg);background:#fff;display:inline-flex;align-items:center;height:36px;padding:0 18px;border-radius:999px;transition:background .35s ease,color .35s ease}
   .mk-contact:hover{background:var(--mk-text)}
 
@@ -70,7 +79,7 @@ const refractionMap = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http
   .on-light .mk-bar::before{background:rgba(226,225,221,.62)}  /* a faint grey, so the pill still shows against white */
   .on-light .mk-logo{color:#0B0B0C}
   .on-light .mk-link{color:rgba(11,11,12,.72)}
-  .on-light .mk-link:hover{color:#0B0B0C}
+  .on-light .mk-link:hover, .on-light .mk-link[aria-current]{color:#0B0B0C}
   .on-light .mk-contact{background:#0B0B0C;color:#FFFFFF}
   .on-light .mk-contact:hover{background:#2A2A2E}
 

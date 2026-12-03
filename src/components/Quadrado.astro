@@ -5,32 +5,34 @@ import CreateMarquee from './CreateMarquee.astro';
 const steps = [
   {
     anim: 'build',
-    title: 'Build your brand engine',
-    body: 'We turn your brand rules (colours, type, layout, tone of voice and messaging) into an engine that is clearly defined and knows them inside out.',
+    title: 'Confidence',
+    body: 'Everything Quadrado makes comes from your own brand book, so you know it looks like you and nobody else.',
   },
   {
     anim: 'create',
-    title: 'Create work that’s yours',
-    body: 'Generate marketing and design collateral that isn’t AI slop. Every piece is on-brand, right first time, and distinct from everyone else.',
+    title: 'Time back',
+    body: 'Your brand is built in from the start, so you spend much less time going round in circles with AI to get something right.',
   },
   {
     anim: 'change',
-    title: 'Change it once, everywhere',
-    body: 'When your brand changes, update it in one place. Everything you make from then on changes with it.',
+    title: 'Ownership',
+    body: 'AI does more of the making, and you’re still the one who owns your brand and decides where it goes.',
   },
 ] as const;
 
 const benefits = [
   { title: 'Faster', body: 'Brief it in the morning, ship it the same day. No weeks of back-and-forth.' },
   { title: 'Cheaper', body: 'Stop paying agency retainers and freelance fees for everyday collateral.' },
-  { title: 'Consistently high quality', body: 'It knows your rules and what you want, so every piece comes out better than a rushed freelance job.' },
+  { title: 'Consistently high quality', body: 'It knows your guidelines and what you want, so every piece comes out better than a rushed freelance job.' },
 ];
 ---
 
-<section class="mk-section mk-section--light how" id="how-it-works" aria-labelledby="how-title">
+<section class="mk-section mk-section--light how" id="quadrado" aria-labelledby="how-title">
   <div class="mk-wrap">
+    <p class="mk-tag">Meet Quadrado, the brand engine we’re building</p>
     <h2 class="mk-h2 how-h2" id="how-title"><span class="how-label">No more slop</span> Make it slap</h2>
-    <p class="mk-lead">Most AI tools know nothing about your brand, so everything they make looks like everyone else’s. Marketann starts from your brand rules and builds everything from there.</p>
+    <p class="how-intro">Quadrado helps AI understand your brand the way your designer does.</p>
+    <p class="mk-lead">Brand guidelines leave a lot to a designer’s judgement, and AI doesn’t have that judgement. Quadrado maps out the hundreds of decisions behind your brand, so AI isn’t left guessing.</p>
 
     <ol class="steps">
       {steps.map((step, i) => (
@@ -47,7 +49,7 @@ const benefits = [
     <div class="create">
       <div class="create-copy">
         <h3>Create anything</h3>
-        <p class="mk-lead">From a landing page to an event banner, build whatever you need, to your brand rules. You stay in the director’s chair, shaping the idea and making the calls, while the production takes care of itself.</p>
+        <p class="mk-lead">From a landing page to an event banner, build whatever you need, to your brand guidelines. You stay in the director’s chair, shaping the idea and making the calls, while the production takes care of itself.</p>
         <p class="mk-lead">That puts your brand and marketing teams in charge, in-house. No waiting on an agency for collateral, and no calling in an outside developer to update the website.</p>
       </div>
       <ul class="benefits">
@@ -67,6 +69,7 @@ const benefits = [
   /* first line grey, second in full colour (same pattern as the hero headline) */
   .how-h2{max-width:820px;text-wrap:balance}
   .how-label{display:block;color:var(--mk-muted)}
+  .how-intro{font:500 clamp(20px,1.7vw,24px)/1.35 var(--mk-font);letter-spacing:-.01em;color:var(--mk-text);margin:12px 0 14px;max-width:620px}
   .steps{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .step{background:#F2F2F3;border-radius:24px;corner-shape:squircle;overflow:hidden}  /* neutral grey, no border */
   .step-text{padding:28px 28px 36px}

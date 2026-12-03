@@ -1,0 +1,91 @@
+---
+// TODO(Paru): this page is built but not live yet. It isn't linked from the nav or footer and is kept
+// out of search results (noindex). To launch it: remove `noindex` below, add the About links in
+// Header.astro and Footer.astro, and add the "More about us" link on the Work with us page
+// (each spot has a TODO comment).
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="About | Marketann"
+  description="Helping brands stay recognisable as AI makes more of what we see."
+  noindex
+>
+  <Header />
+  <main id="top">
+    <div class="mk-wrap mk-intro">
+      <h1>Helping brands stay recognisable as AI makes more of what we see</h1>
+    </div>
+
+    <section class="mk-section" aria-labelledby="why-started">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="why-started">Why we started</h2>
+        <p class="mk-lead">We’ve spent our careers building brands and working inside AI. We watched it change how every marketing team works, and we watched the work start to look the same. Brands spend years becoming recognisable, and we didn’t think AI should undo that. So we started building the structure AI was missing.</p>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="heading">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="heading">Where we’re heading</h2>
+        <p class="mk-lead">Quadrado is the first of the tools we’re building to keep brands recognisable. It starts with how your brand looks, and how it sounds comes next.</p>
+      </div>
+    </section>
+
+    <section class="mk-section mk-section--light" aria-labelledby="who">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="who">Who we are</h2>
+        <div class="who">
+          <p class="mk-lead">We’re a team of brand, design and AI people.</p>
+          <div class="person">
+            {/* TODO(Paru): replace this placeholder with a photo of Paru (e.g. public/images/paru.jpg) */}
+            <div class="photo" role="img" aria-label="Photo of Paru Tanna to come">Photo to come</div>
+            <div>
+              <h3>Paru Tanna</h3>
+              <p>Paru Tanna is Marketann’s CEO. She works in AI, close to the people building it, and has spent her career in product marketing and go-to-market at tech companies.</p>
+              {/* TODO(Paru): add her LinkedIn link: <a href="https://www.linkedin.com/in/…">LinkedIn</a> */}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-section mk-section--light follow" aria-labelledby="follow">
+      <div class="mk-wrap about-row">
+        <h2 class="mk-h2" id="follow">Follow along</h2>
+        <div>
+          <p class="mk-lead">Paru also runs DeepTechDiary, where she talks about AI honestly and brings people along with her.</p>
+          {/* TODO(Paru): add the DeepTechDiary Instagram and TikTok links here */}
+          <div class="mk-btns">
+            <a class="mk-btn" href="/work-with-us">Work with us</a>
+            <a class="mk-btn mk-btn--ghost" href="/#beta">Join the beta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* heading on the left, text on the right */
+  .about-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:64px;align-items:start}
+  .about-row .mk-h2{margin:0}
+  .who{display:grid;gap:40px}
+  .person{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:start}
+  .photo{aspect-ratio:1;border-radius:24px;corner-shape:squircle;background:#F2F2F3;display:grid;place-items:center;
+    font:500 13px var(--mk-font);color:var(--mk-muted);border:1.5px dashed var(--mk-line)}
+  .person h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 10px;color:var(--mk-text)}
+  .person p{font:400 16px/1.55 var(--mk-font);color:var(--mk-body);margin:0}
+  /* the two light sections run on as one panel */
+  .follow{padding-top:0}
+  @media (max-width: 900px){
+    .about-row{grid-template-columns:1fr;gap:20px}
+  }
+  @media (max-width: 480px){
+    .person{grid-template-columns:1fr}
+    .photo{width:140px}
+    .mk-btns .mk-btn{width:100%}
+  }
+</style>

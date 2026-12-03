@@ -1,0 +1,36 @@
+---
+// The four things Marketann does with a company, as a plain numbered list in small tiles (deliberately
+// lighter than the Quadrado cards, so the two don't repeat each other). Used on the homepage's
+// Work with us section and on the Work with us page. Inherits the section's colour tokens.
+const points = [
+  'We look at where your company is already using AI, and where your brand is slipping.',
+  'We set your brand up so everyone can create with AI and stay on brand.',
+  'We put the right tools in place, including Quadrado where it fits.',
+  'We show each team how to get the most out of it, so marketing doesn’t have to be the brand police.',
+];
+---
+
+<ol class="wp">
+  {points.map((p, i) => (
+    <li>
+      <span class="wp-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <p>{p}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .wp{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  .wp li{border-top:1px solid var(--mk-line);padding-top:20px}
+  .wp-n{display:block;font:400 28px/1 var(--mk-display);color:var(--mk-gold);margin-bottom:16px}
+  .wp p{font:400 17px/1.5 var(--mk-font);color:var(--mk-body);margin:0}
+  /* on a light section the gold is too faint to read; use the deeper amber */
+  :global(.mk-section--light) .wp-n{color:var(--mk-amber)}
+
+  @media (max-width: 1100px){
+    .wp{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+  }
+  @media (max-width: 600px){
+    .wp{grid-template-columns:1fr;gap:24px;margin-top:40px}
+  }
+</style>

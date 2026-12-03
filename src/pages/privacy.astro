@@ -1,0 +1,23 @@
+---
+// TODO(Paru): placeholder until the privacy policy is finalised. Replace the copy below with the full
+// policy (it should cover the beta signup and contact forms, which are processed by Formspree).
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Privacy | Marketann" description="Marketann's privacy policy.">
+  <Header />
+  <main id="top" class="mk-wrap mk-intro privacy">
+    <h1>Privacy</h1>
+    <p class="mk-lead">We’re finalising our privacy policy and will publish it here soon.</p>
+    <p class="mk-lead">In the meantime, if you have any questions about how we handle your information, email us at <a href="mailto:info@marketann.ai">info@marketann.ai</a>.</p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .privacy{min-height:60vh}
+  .privacy .mk-lead + .mk-lead{margin-top:16px}
+  .privacy a{color:var(--mk-text);text-underline-offset:3px}
+</style>

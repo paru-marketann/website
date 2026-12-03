@@ -4,11 +4,14 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** keeps the page out of search results (the About page until it goes live) */
+  noindex?: boolean;
 }
 
 const {
   title = 'Marketann',
-  description = 'AI makes every company look the same. Turn your brand into a system that produces on-brand marketing and design work, right first time, and distinct from everyone else.',
+  description = 'Marketann helps marketing teams create with AI and stay recognisable. Quadrado, our brand engine, is in early access.',
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -19,6 +22,7 @@ const {
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0B0B0C" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />

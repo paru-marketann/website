@@ -28,9 +28,14 @@ Day-to-day: make a branch, commit, push it, open a pull request, check the previ
 src/
   layouts/Base.astro           <head>, fonts, global styles
   styles/global.css            design tokens, reset, Apercu @font-face
-  pages/index.astro            the landing page
+  pages/
+    index.astro                the homepage
+    work-with-us.astro         Work with us page
+    about.astro                About page (built, not linked or indexed yet: see the TODOs)
+    privacy.astro              privacy placeholder
   components/
-    Header.astro, Hero.astro, HowItWorks.astro, WhyUs.astro, Footer.astro, Logo.astro
+    Header.astro, Hero.astro, WorkWithUs.astro, WorkPoints.astro, Quadrado.astro,
+    TwoWays.astro, WhyUs.astro, Footer.astro, Logo.astro
     ContactForm.astro          contact section + form (see below)
     WaitlistForm.astro         email signup (see below)
     BrandEngine/               the hero animation (markup, namespaced CSS, timeline in TS)

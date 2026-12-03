@@ -1,0 +1,45 @@
+---
+// Homepage: the two ways in, after the examples strip. Same card shape as the Quadrado cards, in the
+// dark palette. "Join the beta" jumps back up to the signup in the hero (see WaitlistForm's #beta).
+const ways = [
+  {
+    title: 'Work with us',
+    body: 'We’ll work alongside your marketing team so your brand stays recognisable in everything you create with AI.',
+    cta: 'Talk to us',
+    href: '/work-with-us',
+  },
+  {
+    title: 'Quadrado',
+    body: 'Quadrado is for teams who want AI-made work that’s exactly on brand, down to the smallest detail, as often as they need it.',
+    cta: 'Join the beta',
+    href: '#beta',
+  },
+];
+---
+
+<section class="mk-section ways" id="get-started" aria-labelledby="ways-title">
+  <div class="mk-wrap">
+    <h2 class="mk-h2" id="ways-title">Two ways to get started</h2>
+    <ul class="ways-grid">
+      {ways.map((w) => (
+        <li class="way">
+          <h3>{w.title}</h3>
+          <p>{w.body}</p>
+          <a class="mk-btn" href={w.href}>{w.cta}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ways-grid{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .way{display:flex;flex-direction:column;align-items:flex-start;background:#18181B;border-radius:24px;corner-shape:squircle;padding:40px 40px 44px}
+  .way h3{font:400 clamp(30px,2.8vw,40px)/1 var(--mk-display);letter-spacing:0;margin:0 0 16px;color:var(--mk-text)}
+  .way p{font:400 17px/1.55 var(--mk-font);color:var(--mk-body);margin:0 0 32px;max-width:460px;flex:1}
+  @media (max-width: 900px){
+    .ways-grid{grid-template-columns:1fr;margin-top:40px}
+    .way{padding:28px 28px 32px}
+  }
+  @media (max-width: 480px){ .way .mk-btn{width:100%} }
+</style>
