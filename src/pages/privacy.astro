@@ -1,23 +1,68 @@
 ---
-// TODO(Paru): placeholder until the privacy policy is finalised. Replace the copy below with the full
-// policy (it should cover the beta signup and contact forms, which are processed by Formspree).
+// Privacy notice in plain English. It covers what the site actually does: the brand check, early access
+// and contact forms (sent to us through Formspree), hosting on Netlify and fonts from Google Fonts.
+// There is no analytics and the site sets no cookies of its own.
+// The services are described by type rather than named. If anything changes (new forms, analytics,
+// another provider), update this page.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const updated = '3 December 2026';
 ---
 
-<Base title="Privacy | Marketann" description="Marketann's privacy policy.">
+<Base title="Privacy | Marketann" description="How Marketann handles your information.">
   <Header />
   <main id="top" class="mk-wrap mk-intro privacy">
     <h1>Privacy</h1>
-    <p class="mk-lead">We’re finalising our privacy policy and will publish it here soon.</p>
-    <p class="mk-lead">In the meantime, if you have any questions about how we handle your information, email us at <a href="mailto:info@marketann.ai">info@marketann.ai</a>.</p>
+    <p class="privacy-date">Last updated {updated}</p>
+
+    <p class="mk-lead">This notice explains what information we collect through this website, why we collect it and what you can ask us to do with it. We’ve kept it short and plain.</p>
+
+    <h2>Who we are</h2>
+    <p>Marketann runs this website and is responsible for the information you give us here. Quadrado is a Marketann product. You can reach us about anything in this notice at <a href="mailto:info@marketann.ai">info@marketann.ai</a>.</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><b>When you ask for a brand check or early access to Quadrado:</b> your work email address.</li>
+      <li><b>When you use the contact form:</b> your name, work email, your company (if you add it) and your message.</li>
+      <li><b>When you visit the site:</b> our hosting provider keeps basic technical logs, such as your IP address, browser type and the pages you asked for, to keep the site running and secure.</li>
+    </ul>
+    <p>We don’t use analytics or advertising tools, and this site doesn’t set its own cookies.</p>
+
+    <h2>Why we use it</h2>
+    <ul>
+      <li>To reply to you and do what you asked, such as your brand check, a conversation about working together or access to Quadrado.</li>
+      <li>To send you occasional updates about Quadrado if you signed up for early access. You can ask us to stop at any time.</li>
+      <li>To keep the website working and secure.</li>
+    </ul>
+    <p>Our legal basis is our legitimate interest in answering people who get in touch and in running our business, and taking steps you’ve asked for before we work together. We never sell your information.</p>
+
+    <h2>Who else handles it</h2>
+    <p>We use a few trusted services to run the site, such as a form provider, our website host and a font service. They handle your information only on our behalf. Some are based in the United States, and where your information leaves the UK we rely on the safeguards the law requires, such as standard contractual clauses.</p>
+    <p>Links to other sites, such as LinkedIn and Instagram, are covered by those sites’ own privacy policies.</p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep your messages and sign-up details for as long as we need them to talk to you, and for up to two years after we last hear from you. After that we delete them, unless we’re working together and need to keep them for longer.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask us to see the information we hold about you, correct it, delete it, limit how we use it or object to us using it, and you can stop updates at any time. Just email <a href="mailto:info@marketann.ai">info@marketann.ai</a> and we’ll reply within a month.</p>
+    <p>If you’re unhappy with how we’ve handled your information, please tell us first. You also have the right to complain to the Information Commissioner’s Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If we change how we use your information, we’ll update this page and the date at the top.</p>
   </main>
   <Footer />
 </Base>
 
 <style>
-  .privacy{min-height:60vh}
-  .privacy .mk-lead + .mk-lead{margin-top:16px}
+  .privacy > *{max-width:760px}
+  .privacy-date{font:400 15px/1.4 var(--mk-font);color:var(--mk-muted);margin:16px 0 40px}
+  .privacy h2{font:600 22px/1.25 var(--mk-font);letter-spacing:-.01em;color:var(--mk-text);margin:48px 0 14px}
+  .privacy p,.privacy li{font:400 17px/1.6 var(--mk-font);color:var(--mk-body)}
+  .privacy p{margin:0 0 14px}
+  .privacy ul{margin:0 0 14px;padding-left:20px}
+  .privacy li{margin:0 0 8px}
+  .privacy b{font-weight:500;color:var(--mk-text)}
   .privacy a{color:var(--mk-text);text-underline-offset:3px}
 </style>
