@@ -4,13 +4,16 @@
 // stores nothing. On success, ticker tape bursts out from behind the form and the thank-you pops
 // up in a speech bubble under it. The wrapper is the #beta anchor: "Join the beta" links elsewhere on the
 // site point at /#beta, and arriving there puts the cursor in the email field.
+// variant "quadrado": restyled in Quadrado's brand (white field, cobalt button, Quadrado colours in
+// the ticker tape) for the Quadrado section, which is where the signup lives.
 interface Props {
   note?: string;
+  variant?: 'marketann' | 'quadrado';
 }
-const { note = 'Early access for a small group of teams.' } = Astro.props;
+const { note = 'Early access for a small group of teams.', variant = 'marketann' } = Astro.props;
 ---
 
-<div class="wl" id="beta">
+<div class:list={["wl", variant === "quadrado" && "wl--q"]} id="beta">
   <!-- the ticker tape is drawn here, behind the form, and spills well past it -->
   <canvas class="wl-burst" id="wl-burst" aria-hidden="true"></canvas>
   <form class="mk-form" id="mk-form" novalidate data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT ?? ''}>
@@ -19,7 +22,7 @@ const { note = 'Early access for a small group of teams.' } = Astro.props;
     <button class="mk-btn" type="submit">Join the beta</button>
   </form>
 </div>
-<p class="mk-note" id="mk-note" aria-live="polite">{note}</p>
+<p class:list={["mk-note", variant === "quadrado" && "mk-note--q"]} id="mk-note" aria-live="polite">{note}</p>
 
 <style>
   .wl{position:relative;isolation:isolate;max-width:500px;scroll-margin-top:160px}  /* scroll-margin: clear of the nav when jumped to */  /* isolate: the canvas sits behind the form, above the page */
@@ -44,6 +47,23 @@ const { note = 'Early access for a small group of teams.' } = Astro.props;
   @keyframes wl-pop{from{opacity:0;transform:scale(.5) rotate(-4deg)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){ .mk-note :global(.wl-bubble){animation:none} }
 
+  /* Quadrado variant: white field with a hairline rule, cobalt (accent) pill button in sentence case,
+     a white thank-you bubble with ink text */
+  .wl--q .mk-form{background:#FFFFFF;border-color:#DDD7CE}
+  .wl--q .mk-form:focus-within{border-color:#5E6269}
+  .wl--q input{color:#17181B;font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+  .wl--q input::placeholder{color:#5E6269}
+  .wl--q .mk-btn{background:#2067CB;color:#FFFFFF;font:500 16px "Instrument Sans","Helvetica Neue",Arial,sans-serif;text-transform:none;letter-spacing:0}
+  .wl--q .mk-btn:hover{background:#3177DC}
+  .wl--q input:-webkit-autofill{-webkit-text-fill-color:#17181B;caret-color:#17181B;-webkit-box-shadow:0 0 0 1000px #FFFFFF inset;box-shadow:0 0 0 1000px #FFFFFF inset}
+  .mk-note--q{font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;font-size:14px;color:#5E6269}
+  .mk-note--q.ok{color:#17181B}
+  .mk-note--q.err{color:#B8402F}
+  .mk-note--q :global(.wl-bubble){background:#FFFFFF;color:#17181B;border:1px solid #DDD7CE}
+  .mk-note--q :global(.wl-bubble)::before{border-left:1px solid #DDD7CE;border-top:1px solid #DDD7CE;top:-8.5px}
+  .mk-note--q :global(.wl-bubble b){font:500 22px/1.1 "Instrument Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
+  .mk-note--q :global(.wl-bubble span){font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;color:#5E6269}
+
   @media (max-width: 480px){
     .mk-form{flex-direction:column;align-items:stretch;padding:8px;border-radius:30px}  /* stacked: pill ends would be too big */
     input{flex:none;width:100%;padding:0 10px}
@@ -61,8 +81,13 @@ const { note = 'Early access for a small group of teams.' } = Astro.props;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const defaultNote = note.textContent ?? '';
+  // keep the base classes (including the Quadrado variant's) and only swap the state
+  const setState = (state: '' | 'ok' | 'err') => {
+    note.classList.remove('ok', 'err');
+    if (state) note.classList.add(state);
+  };
   const showError = (text: string) => {
-    note.className = 'mk-note err';
+    setState('err');
     note.textContent = text;
   };
   const showThanks = () => {
@@ -73,13 +98,15 @@ const { note = 'Early access for a small group of teams.' } = Astro.props;
     const line = document.createElement('span');
     line.textContent = 'Thanks for signing up. We’ll be in touch soon.';
     bubble.append(title, line);
-    note.className = 'mk-note ok';
+    setState('ok');
     note.replaceChildren(bubble);
   };
 
   // Ticker tape: strips and a few dots in the brand golds, cream and coral, fired from behind the
   // form in a fan that's mostly upwards, then fluttering down under gravity and fading out.
-  const COLOURS = ['#FFE680', '#F6C443', '#F09C3C', '#EDEBE6', '#F2603F', '#FFFFFF'];
+  const COLOURS = form.closest('.wl--q')
+    ? ['#1EB3A1', '#B174D4', '#E8796C', '#3177DC', '#D5679C', '#35B5C0', '#8A84E4']  // Quadrado's seven colours
+    : ['#FFE680', '#F6C443', '#F09C3C', '#EDEBE6', '#F2603F', '#FFFFFF'];
   const burst = () => {
     if (reduced) return;
     const ctx = canvas.getContext('2d');
@@ -157,7 +184,7 @@ const { note = 'Early access for a small group of teams.' } = Astro.props;
   // clear an error as soon as the email is edited
   input.addEventListener('input', () => {
     if (note.classList.contains('err')) {
-      note.className = 'mk-note';
+      setState('');
       note.textContent = defaultNote;
     }
   });

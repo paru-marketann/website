@@ -1,5 +1,4 @@
 ---
-import WaitlistForm from './WaitlistForm.astro';
 import BrandEngine from './BrandEngine/BrandEngine.astro';
 ---
 
@@ -8,7 +7,8 @@ import BrandEngine from './BrandEngine/BrandEngine.astro';
     <h1 class="mk-h1">Become fluent in AI <span class="mk-h1b">and stay <span class="nowrap">recognisable</span></span></h1>
     <p class="mk-sub">We work alongside your marketing team so everyone in your company can create with AI and stay on brand.</p>
     <a class="mk-btn mk-cta" href="/work-with-us">Work with us</a>
-    <WaitlistForm note="Quadrado, our brand engine, is in early access for a small group of marketing teams." />
+    <!-- the one button is Work with us; Quadrado (and its beta signup) gets a quiet link down to its section -->
+    <p class="mk-q">Quadrado, our brand engine, is in early access. <a href="#quadrado">Meet Quadrado</a></p>
   </div>
 
   <div class="mk-anim">
@@ -22,7 +22,9 @@ import BrandEngine from './BrandEngine/BrandEngine.astro';
   .mk-h1{font:400 clamp(38px,4.3vw,60px)/.94 var(--mk-display);letter-spacing:0;margin:0 0 28px;color:#76767E;text-wrap:balance}  /* balance: even line lengths at any width */
   .mk-h1b{color:var(--mk-text)}
   .nowrap{white-space:nowrap}
-  .mk-cta{margin-bottom:16px}  /* the primary action, with the beta signup as the secondary one under it */
+  .mk-q{font:400 14px/1.5 var(--mk-font);color:var(--mk-muted);margin:24px 0 0}
+  .mk-q a{color:var(--mk-body);text-underline-offset:3px;white-space:nowrap}
+  .mk-q a:hover{color:var(--mk-text)}
   .mk-sub{font:400 clamp(17px,1.3vw,19px)/1.5 var(--mk-font);color:var(--mk-body);margin:0 0 40px;max-width:480px}
   .mk-anim{justify-self:end;width:100%;max-width:580px;position:relative;isolation:isolate;margin-right:-24px}  /* nudged into the page margin, away from the copy */
   /* Faint squared-paper grid behind the animation, spilling past its edges and fading out.
@@ -44,6 +46,7 @@ import BrandEngine from './BrandEngine/BrandEngine.astro';
   @media (max-width: 480px){
     .mk-h1{font-size:max(28px,9.4vw)}
     .mk-cta{width:100%}
+    .mk-q{text-align:center}
   }
   @media (max-width: 520px){
     .mk-anim{margin:0 -16px;width:calc(100% + 32px);max-width:none}

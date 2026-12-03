@@ -3,6 +3,7 @@
 // system): warm paper ground, Instrument Sans at weight 500 in sentence case, hairline rules rather
 // than shadows, the colour wordmark and the "Few, wide" shape pattern from public/quadrado/.
 // The tokens below re-point the shared colour variables, so anything inside picks them up.
+import WaitlistForm from './WaitlistForm.astro';
 import StepAnimation from './StepAnimation.astro';
 import CreateMarquee from './CreateMarquee.astro';
 
@@ -40,6 +41,9 @@ const benefits = [
         <h2 class="how-h2" id="how-title"><span class="how-label">No more slop</span> Make it slap</h2>
         <p class="how-intro">Stay recognisable while AI makes everything else look the same.</p>
         <p class="qd-lead">Quadrado helps AI understand your brand the way your designer does. Brand guidelines leave a lot to a designer’s judgement, and AI doesn’t have that judgement. Quadrado maps out the hundreds of decisions behind your brand, so AI isn’t left guessing.</p>
+        <div class="qd-beta">
+          <WaitlistForm variant="quadrado" note="Quadrado is in early access for a small group of marketing teams." />
+        </div>
       </div>
       <img class="qd-pattern" src="/quadrado/pattern-few-wide.svg" alt="" width="480" height="360" />
     </div>
@@ -90,6 +94,7 @@ const benefits = [
   .qd-tag{display:inline-flex;align-items:center;gap:8px;margin:0 0 28px;padding:4px 14px 4px 12px;border-radius:999px;
     background:var(--q-surface);border:1px solid var(--mk-line);font:500 14px/20px var(--q-font);color:var(--mk-text)}
   .qd-tag::before{content:"";width:9px;height:9px;flex:none;background:var(--q-mint)}
+  .qd-beta{margin-top:36px}
   .qd-pattern{display:block;width:100%;max-width:440px;height:auto;justify-self:end}
 
   /* two-tone heading: first line muted, second in ink. Quadrado headings: weight 500, tight tracking, sentence case */
@@ -119,7 +124,8 @@ const benefits = [
 
   @media (max-width: 900px){
     .qd-top{grid-template-columns:1fr;gap:40px}
-    .qd-pattern{justify-self:start;max-width:320px}
+    .qd-beta{margin-top:36px}
+  .qd-pattern{justify-self:start;max-width:320px}
     .qd-logo{height:22px;margin-bottom:32px}
     .how-h2{font-size:clamp(36px,7vw,52px)}
     .steps{grid-template-columns:1fr;margin-top:40px}
