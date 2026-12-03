@@ -9,12 +9,6 @@ import Footer from '../components/Footer.astro';
 // made-up YourBrand (ink, teal and sand), in one row, each with what slipped marked in coral and the
 // right version on a pinned slip. They are drawn in CSS below and land one after another when the row scrolls into view.
 
-const steps = [
-  'Book a brand check.',
-  'We show you where AI is pulling your brand off course.',
-  'We talk through how your company uses AI and suggest what would help most.',
-];
-
 // Small two-cell marks in Marketann's own warm colours (gold, amber, yellow), rounder than Quadrado's
 const G = '#F6C443', A = '#F09C3C', Y = '#FFD866';
 const marks = [
@@ -107,12 +101,21 @@ const changes = [
     <section class="mk-section" aria-labelledby="starts-title">
       <div class="mk-wrap">
         <h2 class="mk-h2" id="starts-title">Start with a free brand check</h2>
-        <ol class="first">
-          {steps.map((t, i) => (
-            <li><span class="first-n" aria-hidden="true">{i + 1}</span><p>{t}</p></li>
-          ))}
-        </ol>
-        <a class="mk-btn starts-btn" href="#contact">Book a brand check</a>
+        <div class="starts">
+          <div class="starts-text">
+            <p class="starts-line">Send us a few things your teams have made with AI. We’ll mark them up, just like the ones at the top of this page, and talk you through what would help.</p>
+            <a class="mk-btn starts-btn" href="#contact">Book a brand check</a>
+          </div>
+          <!-- one more marked-up piece, so the page ends the way it began -->
+          <div class="starts-piece" aria-hidden="true">
+            <p class="cap"><b>Marketing</b> Social post</p>
+            <div class="piece post">
+              <span class="post-logo mark">YourBrand</span>
+              <p class="post-h">Meet the team behind the product.</p>
+            </div>
+            <div class="fix fix--post"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Logo in the wrong colour</span><span class="fix-k">Should be</span><span class="yb-logo">YourBrand</span></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -206,11 +209,14 @@ const changes = [
     .desk.js-anim.is-on .squig{text-decoration-color:var(--mark);transition:text-decoration-color .3s calc(var(--i) * .9s + .55s)}
   }
 
-  /* How to start: three short numbered steps in a row */
-  .first{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:1000px}
-  .first li{border-top:1px solid var(--mk-line);padding-top:20px}
-  .first-n{display:block;font:400 28px/1 var(--mk-display);color:var(--mk-gold);margin-bottom:14px}
-  .first p{font:400 17px/1.5 var(--mk-font);color:var(--mk-body);margin:0}
+  /* How to start: one plain sentence and the button, beside one more marked-up piece */
+  .starts{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:80px;align-items:center;margin-top:48px}
+  .starts-line{font:500 clamp(26px,2.6vw,38px)/1.25 var(--mk-font);letter-spacing:-.02em;color:var(--mk-text);margin:0;max-width:720px}
+  .starts-piece{position:relative;margin-bottom:56px;width:100%;max-width:400px;justify-self:end}
+  .post{aspect-ratio:1/1;background:var(--sand);padding:10% 10% 26%;display:flex;flex-direction:column;justify-content:space-between}
+  .post-logo{font:400 22px/1 var(--mk-display);color:#E0A33A;align-self:flex-start}
+  .post-h{font:400 clamp(24px,2.2vw,32px)/1 var(--mk-display);color:var(--ink);margin:0}
+  .fix--post{right:-18px;bottom:-52px;transform:rotate(-3deg)}
   /* smaller laptops: two and two, a little bigger */
   @media (max-width: 1180px) and (min-width: 901px){
     .desk{--gap:48px;--row:2.7778;--slots:1;max-width:1040px}
@@ -227,7 +233,8 @@ const changes = [
   }
   @media (max-width: 600px){
     .drift-title{margin-top:72px}
-    .first{grid-template-columns:1fr;gap:20px;margin-top:36px}
+    .starts{grid-template-columns:1fr;gap:48px;margin-top:32px}
+    .starts-piece{max-width:300px;justify-self:start}
   }
     /* three rows divided by thin lines: Marketann's mark and the heading on the left, the line on the right */
   .changes{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(0,0,0,.14)}
