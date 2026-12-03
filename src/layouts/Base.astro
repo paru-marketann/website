@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title = 'Marketann',
-  description = 'Marketann helps marketing teams create with AI and stay recognisable. Quadrado, our brand engine, is in early access.',
+  description = 'Helping marketing teams become fluent in AI and stay recognisable as AI makes more of what we see.',
   noindex = false,
 } = Astro.props;
 ---
@@ -27,10 +27,11 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <!-- Figtree: stand-in until the Apercu web licence files are added (see styles/global.css).
-         Tilt Warp + Besley: YourBrand, the example brand in the animations. -->
+         Tilt Warp + Besley: YourBrand, the example brand in the animations.
+         Instrument Sans + JetBrains Mono: Quadrado's type, used only in the Quadrado section. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Besley:wght@400;500;600;700&family=Tilt+Warp&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Besley:wght@400;500;600;700&family=Tilt+Warp&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div class="mk-page"><slot /></div>
