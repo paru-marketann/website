@@ -106,15 +106,21 @@ const changes = [
             <p class="starts-line">Send us a few things your teams have made with AI. We’ll mark them up, just like the ones at the top of this page, and talk you through what would help.</p>
             <a class="mk-btn starts-btn" href="#contact">Book a brand check</a>
           </div>
-          <!-- the payoff: the same four pieces from the top of the page, now all on brand -->
+          <!-- what someone gets back: a sample brand check for the made-up YourBrand -->
           <div class="starts-piece" aria-hidden="true">
-            <p class="cap"><b>After</b> The same four, on brand</p>
-            <div class="done">
-              <div class="m m-deck"><span class="m-logo">YourBrand</span><span class="m-h">Plan less.<br>Ship more.</span></div>
-              <div class="m m-ad"><span class="m-k">We’re hiring</span><span class="m-h">Senior designer</span><span class="m-btn">Apply now</span></div>
-              <div class="m m-email"><span class="m-top"><span class="m-logo m-logo--w">YourBrand</span></span><span class="m-body"><span class="m-h">Big news</span><i></i><i class="s"></i><span class="m-btn m-btn--t">See what’s new</span></span></div>
-              <div class="m m-banner"><span class="m-h">Come and say hello.</span><span class="m-logo m-logo--t">YourBrand Live</span></div>
-              <span class="ok"><svg class="ok-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>All on brand</span>
+            <p class="cap"><b>Your brand check</b> What you get back</p>
+            <div class="rc">
+              <div class="rc-top"><span class="rc-t">Brand check</span><span class="rc-for">for YourBrand</span></div>
+              <p class="rc-k">What we found</p>
+              <ul class="rc-l">
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Logo used three different ways</li>
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Two greens in use, only one is yours</li>
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Headlines in four different fonts</li>
+                <li><span class="rc-i rc-ok"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Tone of voice mostly right</li>
+                <li><span class="rc-i rc-ok"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Photos feel like you</li>
+              </ul>
+              <p class="rc-k">What would help most</p>
+              <p class="rc-help">Give every team the same brand kit inside the AI tools they already use.</p>
             </div>
           </div>
         </div>
@@ -215,26 +221,17 @@ const changes = [
   .starts{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:80px;align-items:center;margin-top:48px}
   .starts-line{font:500 clamp(26px,2.6vw,38px)/1.25 var(--mk-font);letter-spacing:-.02em;color:var(--mk-text);margin:0;max-width:720px}
   .starts-piece{position:relative;width:100%;max-width:440px;justify-self:end}
-  /* the four pieces again, small and neatly overlapping, each now right */
-  .done{position:relative;aspect-ratio:1/.92}
-  .m{position:absolute;box-shadow:0 14px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
-  .m-h{font:400 22px/.95 var(--mk-display);color:var(--ink)}
-  .m-logo{font:400 12px/1 var(--mk-display);color:var(--ink)}
-  .m-logo--w{color:#fff}.m-logo--t{color:var(--teal)}
-  .m-btn{align-self:flex-start;background:var(--ink);color:#fff;font:500 9px/1 var(--mk-font);padding:6px 8px}
-  .m-btn--t{background:var(--teal);margin-top:auto}
-  .m-deck{left:0;top:0;width:66%;aspect-ratio:16/9;background:var(--sand);padding:6% 7%;justify-content:space-between}
-  .m-ad{right:0;top:10%;width:38%;aspect-ratio:1/1;background:var(--teal);padding:9%;justify-content:flex-end;gap:6px}
-  .m-ad .m-h{font-size:17px}
-  .m-k{font:500 8px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-  .m-email{left:6%;top:44%;width:36%;aspect-ratio:1/1;background:#fff}
-  .m-top{background:var(--ink);padding:7% 9%}
-  .m-body{flex:1;padding:10% 9% 9%;display:flex;flex-direction:column;gap:5px}
-  .m-body i{display:block;height:4px;background:#E6E3DC}.m-body i.s{width:60%}
-  .m-banner{right:2%;bottom:0;width:62%;aspect-ratio:16/9;background:var(--ink);padding:0 8%;justify-content:center;gap:10px}
-  .m-banner .m-h{color:#fff}
-  .ok{position:absolute;right:-14px;top:-14px;display:flex;align-items:center;gap:6px;background:var(--teal);color:#fff;font:500 13px/1 var(--mk-font);padding:8px 12px 8px 9px;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(3deg)}
-  .ok-tick{width:14px;height:14px}
+  /* the sample brand check: a white sheet listing what was found and what would help */
+  .rc{background:#fff;padding:28px 28px 30px;box-shadow:0 18px 40px rgba(0,0,0,.5);color:var(--ink)}
+  .rc-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+  .rc-t{font:400 26px/1 var(--mk-display)}
+  .rc-for{font:400 14px/1 var(--mk-font);color:#77777E}
+  .rc-k{font:500 11px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:#77777E;margin:20px 0 10px}
+  .rc-l{list-style:none;margin:0;padding:0}
+  .rc-l li{display:flex;align-items:center;gap:10px;font:400 15px/1.3 var(--mk-font);padding:7px 0;border-bottom:1px solid #ECEAE4}
+  .rc-i{flex:none;width:20px;height:20px;display:grid;place-items:center;background:var(--mark)}
+  .rc-ok{background:var(--teal)}
+  .rc-help{font:500 16px/1.4 var(--mk-font);margin:0}
   /* smaller laptops: two and two, a little bigger */
   @media (max-width: 1180px) and (min-width: 901px){
     .desk{--gap:48px;--row:2.7778;--slots:1;max-width:1040px}
@@ -252,7 +249,8 @@ const changes = [
   @media (max-width: 600px){
     .drift-title{margin-top:72px}
     .starts{grid-template-columns:1fr;gap:48px;margin-top:32px}
-    .starts-piece{max-width:300px;justify-self:start}
+    .starts-piece{max-width:none;justify-self:stretch}
+    .rc{padding:24px 22px 26px}
   }
     /* three rows divided by thin lines: Marketann's mark and the heading on the left, the line on the right */
   .changes{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(0,0,0,.14)}
