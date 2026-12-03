@@ -52,22 +52,6 @@ const benefits = [
       <img class="qd-pattern" src="/quadrado/pattern-few-wide.svg" alt="" width="480" height="360" />
     </div>
 
-    <!-- The Quadrado film: a 26-second muted loop (rendered from the Paper cut-outs film, restyled in
-         Quadrado's brand). It plays only while on screen, never for people who prefer reduced motion
-         (they get the poster), and has a pause button. Files in public/quadrado/film/. -->
-    <figure class="qd-film">
-      <video class="qd-video" muted loop playsinline preload="metadata" width="1280" height="720"
-        poster="/quadrado/film/quadrado-film-poster.jpg"
-        aria-label="Short film: Quadrado reads a brand book, turns its rules into pieces, builds a slide from them and checks the slide against the rules.">
-        <source src="/quadrado/film/quadrado-film.webm" type="video/webm" />
-        <source src="/quadrado/film/quadrado-film.mp4" type="video/mp4" />
-      </video>
-      <button class="qd-play" type="button" aria-label="Pause the film" data-state="playing">
-        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" /></svg>
-        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
-      </button>
-    </figure>
-
     <ol class="steps">
       {steps.map((step, i) => (
         <li class="step">
@@ -99,28 +83,6 @@ const benefits = [
   <CreateMarquee />
 </section>
 
-<script>
-  // The film plays only while on screen. People who prefer reduced motion see the poster until they
-  // press play; anyone can pause it, and a pause sticks until they press play again.
-  const film = document.querySelector<HTMLVideoElement>('.qd-video');
-  const btn = document.querySelector<HTMLButtonElement>('.qd-play');
-  if (film && btn) {
-    let wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let visible = false;
-    const sync = () => {
-      const play = wanted && visible;
-      if (play) film.play().catch(() => {}); else film.pause();
-      btn.dataset.state = wanted ? 'playing' : 'paused';
-      btn.setAttribute('aria-label', wanted ? 'Pause the film' : 'Play the film');
-    };
-    btn.addEventListener('click', () => { wanted = !wanted; sync(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(film);
-    } else { visible = true; }
-    sync();
-  }
-</script>
-
 <style>
   /* Quadrado tokens (from the Quadrado design system) */
   .qd{--mk-text:#17181B; --mk-body:#5E6269; --mk-muted:#5E6269; --mk-line:#DDD7CE;
@@ -142,17 +104,8 @@ const benefits = [
 
   .qd-lead{font:400 clamp(16px,1.25vw,18px)/1.55 var(--q-font);color:var(--mk-body);margin:0;max-width:620px}
 
-  /* the film: a white-framed screen with a hairline rule, Quadrado's card radius */
-  .qd-film{position:relative;margin:88px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--mk-line);background:#F0EBE4}
-  .qd-video{display:block;width:100%;height:auto;aspect-ratio:16/9}
-  .qd-play{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:999px;border:1px solid var(--mk-line);
-    background:var(--q-surface);color:var(--mk-text);display:grid;place-items:center;cursor:pointer;padding:0}
-  .qd-play:hover{background:var(--q-paper)}
-  .qd-play svg{width:20px;height:20px}
-  .qd-play[data-state="playing"] .i-play, .qd-play[data-state="paused"] .i-pause{display:none}
-
   /* cards: white surface on paper, hairline rule, Quadrado's card radius */
-  .steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .steps{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .step{background:var(--q-surface);border:1px solid var(--mk-line);border-radius:10px;overflow:hidden}
   .step-text{padding:24px 24px 32px}
   .step h3{font:500 20px/26px var(--q-font);letter-spacing:-.01em;margin:0 0 10px;color:var(--mk-text)}
@@ -176,15 +129,11 @@ const benefits = [
     .qd-pattern{justify-self:start;max-width:320px}
     .qd-meet{font-size:clamp(40px,9vw,60px)}
     .qd-meet img{height:clamp(34px,7.6vw,51px)}
-    .steps{grid-template-columns:1fr;margin-top:16px}
-    .qd-film{margin-top:56px}
-    .qd-play{right:10px;bottom:10px;width:40px;height:40px}
+    .steps{grid-template-columns:1fr;margin-top:40px}
     .create{margin-top:96px;grid-template-columns:1fr;gap:40px}
     .benefits{padding-top:0;gap:24px}
     .create h3{font-size:clamp(34px,6vw,46px)}
   }
-  /* phones: the film carries the visuals, so the shape pattern steps aside */
-  @media (max-width: 600px){ .qd-pattern{display:none} .qd-film{margin-top:48px} }
   /* tablets: step cards lie sideways (animation left, text right) rather than stacking huge */
   @media (min-width: 601px) and (max-width: 900px){
     .steps{gap:16px}
