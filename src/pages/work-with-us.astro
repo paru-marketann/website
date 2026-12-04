@@ -32,26 +32,26 @@ const changes = [
   <main id="top">
     <div class="mk-wrap mk-intro">
       <h1>We help companies use AI everywhere and still look like themselves</h1>
-      <h2 class="drift-title">Every team makes things with AI now. <span>It gets close to your brand, but not exactly.</span></h2>
+      <h2 class="drift-title">Every team makes things with AI now. <span>It fills the gaps with things your brand would never do.</span></h2>
       <ul class="desk" aria-label="Four things teams made with AI, each with what it got wrong">
         <li class="piece-wrap pw--deck" style="--i:0">
           <p class="cap"><b>Sales</b> Pitch deck</p>
           <div class="piece deck" aria-hidden="true">
-            <span class="yb-logo mark">YourBrand</span>
-            <p class="deck-h">Plan less.<br>Ship more.</p>
-            <p class="deck-f">Q3 sales review</p>
+            <span class="yb-logo">YourBrand</span>
+            <div>
+              <p class="deck-h">Plan less.<br>Ship more.</p>
+              <p class="pills mark"><span>✦ Fast</span><span>✦ Secure</span><span>✦ Scalable</span></p>
+            </div>
           </div>
-          <div class="fix fix--deck"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Logo stretched</span><span class="fix-k">Should be</span><span class="yb-logo">YourBrand</span></div>
-        </li>
+          <div class="fix fix--deck"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Pill boxes you never use</span><span class="fix-k">Should be</span><span class="fix-voice">Fast, safe and ready to grow.</span></div>
         <li class="piece-wrap pw--ad" style="--i:1">
           <p class="cap"><b>HR</b> Job advert</p>
-          <div class="piece ad mark mark--in" aria-hidden="true">
-            <p class="ad-k">We’re hiring</p>
+          <div class="piece ad" aria-hidden="true">
+            <p class="ad-k mark">✦ We’re hiring ✦</p>
             <p class="ad-h">Senior designer</p>
             <span class="ad-b">Apply now</span>
           </div>
-          <div class="fix fix--ad"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Colour nearly right</span><span class="chips" aria-hidden="true"><span class="chipc" style="background:#1FA39A"><i>Yours</i></span><span class="chipc" style="background:#5BBF9C"><i>AI’s</i></span></span></div>
-        </li>
+          <div class="fix fix--ad"><span class="fix-err"><svg class="fix-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>Label on every headline</span><span class="fix-k">Should be</span><span class="fix-voice">Just the headline.</span></div>
         <li class="piece-wrap pw--email" style="--i:2">
           <p class="cap"><b>Product</b> Launch email</p>
           <div class="piece email" aria-hidden="true">
@@ -113,9 +113,9 @@ const changes = [
               <div class="rc-top"><span class="rc-t">Brand check</span><span class="rc-for">for YourBrand</span></div>
               <p class="rc-k">What we found</p>
               <ul class="rc-l">
-                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Logo used three different ways</li>
-                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Two greens in use, only one is yours</li>
-                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Headlines in four different fonts</li>
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Pill boxes your brand never uses</li>
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>A little label stuck over every headline</li>
+                <li><span class="rc-i"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Copy that sounds like every other AI</li>
                 <li><span class="rc-i rc-ok"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Tone of voice mostly right</li>
                 <li><span class="rc-i rc-ok"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="square"/></svg></span>Photos feel like you</li>
               </ul>
@@ -163,7 +163,6 @@ const changes = [
   .pw--ad,.pw--email{--r:1}
   /* the reviewer's marks */
   .mark{outline:2px solid var(--mark);outline-offset:5px}
-  .mark--in{outline-offset:-10px}
   .squig{text-decoration:underline wavy var(--mark);text-decoration-thickness:2px;text-underline-offset:8px}
   .cap{margin:0 0 12px;font:400 15px/1.3 var(--mk-font);color:var(--mk-muted)}
   .cap b{font-weight:500;color:var(--mk-text);margin-right:6px}
@@ -180,18 +179,17 @@ const changes = [
   .fix--deck,.fix--email{transform:rotate(3deg)}
   .fix--ad,.fix--banner{transform:rotate(-3deg)}
   .fix--ad{padding-bottom:10px}
-  .chips{display:flex}
-  .chipc{width:62px;height:72px;display:flex;align-items:flex-end;padding:6px}
-  .chipc i{font:500 10px/1 var(--mk-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff}
   /* YourBrand: its wordmark and the four pieces */
   .yb-logo{font:400 22px/1 var(--mk-display);color:var(--ink);display:inline-block;align-self:flex-start}
-  .deck .yb-logo{transform:scale(1.5,.6);transform-origin:0 50%}
+  /* the AI's habit: little rounded tags under the headline */
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;outline-offset:6px;width:max-content}
+  .pills span{font:500 11px/1 var(--mk-font);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:5px 9px}
   .yb-logo--sm{font-size:15px;color:#fff}
-  .deck{aspect-ratio:16/9;background:var(--sand);padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between}
+  .deck{aspect-ratio:16/9;background:var(--sand);padding:5% 7%;display:flex;flex-direction:column;justify-content:space-between}
   .deck-h{font:400 clamp(30px,3.6vw,52px)/.95 var(--mk-display);color:var(--ink);margin:0}
   .deck-f{font:500 13px/1 var(--mk-font);color:var(--ink);opacity:.6;margin:0}
-  .ad{aspect-ratio:1/1;background:#5BBF9C;padding:12% 11%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
-  .ad-k{font:500 13px/1 var(--mk-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0}
+  .ad{aspect-ratio:1/1;background:#1FA39A;padding:12% 11%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .ad-k{font:500 12px/1 var(--mk-font);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0;align-self:flex-start;outline-offset:5px}
   .ad-h{font:400 clamp(24px,2.4vw,34px)/.95 var(--mk-display);color:var(--ink);margin:0}
   .ad-b{align-self:flex-start;margin-top:8px;background:var(--ink);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
   .email{background:#fff;aspect-ratio:1/1;overflow:hidden;display:flex;flex-direction:column}
@@ -244,7 +242,6 @@ const changes = [
     .desk{gap:88px}
     .fix-err{font-size:12px}
     .fix-font{font-size:20px}.fix-voice{font-size:16px}
-    .chipc{width:48px;height:56px}
   }
   @media (max-width: 600px){
     .drift-title{margin-top:72px}
