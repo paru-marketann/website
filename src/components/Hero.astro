@@ -1,8 +1,5 @@
 ---
 import HeroTeams from './hero/HeroTeams.astro';
-import HeroSplit from './hero/HeroSplit.astro';
-interface Props { anim?: 'teams' | 'split' }
-const { anim = 'teams' } = Astro.props;
 import WaitlistForm from './WaitlistForm.astro';
 ---
 
@@ -23,7 +20,7 @@ import WaitlistForm from './WaitlistForm.astro';
   </div>
 
   <div class="mk-anim">
-    {anim === 'split' ? <HeroSplit /> : <HeroTeams />}
+    <HeroTeams />
   </div>
 </main>
 
