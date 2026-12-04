@@ -1,5 +1,5 @@
 ---
-// About: why Marketann exists, where it's heading, who's behind it, and DeepTechDiary.
+// About: why Marketann exists, who's behind it, DeepTechDiary, and where it's heading (Quadrado).
 // Linked from the nav, the footer and the Work with us page.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -14,13 +14,6 @@ import WhyUs from '../components/WhyUs.astro';
   <Header />
   <main id="top">
     <WhyUs lead="We think AI should make brands stronger, not more alike." highlight="stronger, not more alike." />
-
-    <section class="mk-section" aria-labelledby="heading">
-      <div class="mk-wrap about-row">
-        <h2 class="mk-h2" id="heading">Where we’re heading</h2>
-        <p class="mk-lead">Quadrado is the first of the tools we’re building to keep brands recognisable. It starts with how your brand looks, and how it sounds comes next.</p>
-      </div>
-    </section>
 
     <section class="mk-section mk-section--light" aria-labelledby="who">
       <div class="mk-wrap about-row">
@@ -48,9 +41,20 @@ import WhyUs from '../components/WhyUs.astro';
           <a class="ext follow-link" href="https://www.instagram.com/deeptechdiary" rel="noopener">DeepTechDiary on Instagram</a>
           <div class="mk-btns">
             <a class="mk-btn" href="/#brand-check">Get my brand check</a>
-            <a class="mk-btn mk-btn--ghost" href="/#beta">Try Quadrado on my brand</a>
           </div>
         </div>
+      </div>
+    </section>
+    <!-- where we're heading: in Quadrado's own brand (paper ground, Instrument Sans, the wordmark and pattern) -->
+    <section class="mk-section qd-next" aria-labelledby="heading">
+      <div class="mk-wrap qd-row">
+        <div>
+          <h2 class="qd-label" id="heading">Where we’re heading</h2>
+          <img class="qd-mark" src="/quadrado/quadrado-wordmark-colour.svg" alt="Quadrado" width="2130" height="240" />
+          <p class="qd-text">Quadrado is the first of the tools we’re building to keep brands recognisable. It starts with how your brand looks, and how it sounds comes next.</p>
+          <a class="qd-btn" href="/#quadrado">Try Quadrado on my brand</a>
+        </div>
+        <img class="qd-pattern" src="/quadrado/pattern-few-wide.svg" alt="" width="480" height="360" loading="lazy" />
       </div>
     </section>
   </main>
@@ -72,10 +76,23 @@ import WhyUs from '../components/WhyUs.astro';
   .person h3{font:600 22px/1.2 var(--mk-font);letter-spacing:-.015em;margin:0 0 8px;color:var(--mk-text)}
   .person p{font:400 16px/1.55 var(--mk-font);color:var(--mk-body);margin:0}
   .person .role{font:500 14px/1.4 var(--mk-font);letter-spacing:.06em;text-transform:uppercase;color:var(--mk-text);margin:0 0 12px}
+  /* Quadrado's tokens, from the Quadrado design system */
+  .qd-next{--mk-text:#17181B;--mk-body:#5E6269;--mk-line:#DDD7CE;background:#F0EBE4;color:#17181B;border-top:0;
+    font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+  .qd-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px;align-items:center}
+  .qd-label{font:500 15px/1.4 "Instrument Sans",sans-serif;letter-spacing:.01em;color:#5E6269;margin:0 0 28px}
+  .qd-mark{display:block;height:clamp(38px,4.8vw,65px);width:auto;max-width:100%;margin:0 0 28px}
+  .qd-text{font:500 clamp(19px,1.8vw,24px)/1.35 "Instrument Sans",sans-serif;letter-spacing:-.01em;color:#17181B;margin:0;max-width:34ch}
+  .qd-btn{display:inline-block;margin-top:36px;padding:14px 22px;border-radius:999px;background:#17181B;color:#FFFFFF;
+    font:500 16px/1 "Instrument Sans",sans-serif;text-decoration:none}
+  .qd-btn:hover{background:#01A292}
+  .qd-pattern{display:block;width:100%;max-width:400px;height:auto;justify-self:end}
   /* the two light sections run on as one panel */
   .follow{padding-top:0}
   @media (max-width: 900px){
     .about-row{grid-template-columns:1fr;gap:20px}
+    .qd-row{grid-template-columns:1fr;gap:48px}
+    .qd-pattern{justify-self:start;max-width:200px}
   }
   @media (max-width: 480px){
     .person{grid-template-columns:1fr}
