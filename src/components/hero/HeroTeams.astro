@@ -1,0 +1,145 @@
+---
+// Hero animation, "every team, one brand": the four things teams make with AI take turns.
+// Each arrives with a piece of AI slop, gets marked in coral like a proof, then the slop drops
+// away and it settles on brand. YourBrand is a made-up company.
+const X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>';
+const T = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg>';
+---
+
+<div class="ht" role="img" aria-label="Animation: a sales deck, a job advert, a launch email and an event banner, each made with AI, take turns. Each arrives with something AI added that the brand never uses, such as pill boxes, a label over the headline, the wrong font or copy that sounds like AI. It is marked up, then fixed so it looks like the brand.">
+  <div class="ht-stage" aria-hidden="true">
+    <div class="ht-item" data-k="deck">
+      <p class="ht-cap"><b>Sales</b> Pitch deck</p>
+      <div class="ht-piece deck">
+        <span class="yb">YourBrand</span>
+        <div>
+          <p class="deck-h">Plan less.<br>Ship more.</p>
+          <div class="slop slop--fold"><p class="pills"><span>✦ Fast</span><span>✦ Secure</span><span>✦ Scalable</span></p></div>
+        </div>
+      </div>
+      <div class="slip"><span class="slip-bad"><Fragment set:html={X} />Pill boxes you never use</span><span class="slip-ok"><Fragment set:html={T} />On brand</span></div>
+    </div>
+
+    <div class="ht-item" data-k="ad">
+      <p class="ht-cap"><b>HR</b> Job advert</p>
+      <div class="ht-piece ad">
+        <div class="slop slop--fold"><p class="ad-k">✦ We’re hiring ✦</p></div>
+        <p class="ad-h">Senior designer</p>
+        <span class="ad-b">Apply now</span>
+      </div>
+      <div class="slip"><span class="slip-bad"><Fragment set:html={X} />Label on every headline</span><span class="slip-ok"><Fragment set:html={T} />On brand</span></div>
+    </div>
+
+    <div class="ht-item" data-k="email">
+      <p class="ht-cap"><b>Product</b> Launch email</p>
+      <div class="ht-piece email">
+        <div class="email-top"><span class="yb yb--sm">YourBrand</span></div>
+        <div class="email-body">
+          <p class="swap"><span class="slop email-h email-h--bad">Big news</span><span class="good email-h">Big news</span></p>
+          <i class="ln"></i><i class="ln"></i><i class="ln ln--s"></i>
+          <span class="email-b">See what’s new</span>
+        </div>
+      </div>
+      <div class="slip"><span class="slip-bad"><Fragment set:html={X} />Wrong font</span><span class="slip-ok"><Fragment set:html={T} />On brand</span></div>
+    </div>
+
+    <div class="ht-item" data-k="banner">
+      <p class="ht-cap"><b>Events</b> Banner</p>
+      <div class="ht-piece banner">
+        <p class="swap"><span class="slop banner-h banner-h--bad">Unlock synergy at scale!</span><span class="good banner-h">Come and say hello.</span></p>
+        <p class="banner-f">YourBrand Live</p>
+      </div>
+      <div class="slip"><span class="slip-bad"><Fragment set:html={X} />Doesn’t sound like you</span><span class="slip-ok"><Fragment set:html={T} />On brand</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // One piece at a time: in, marked, fixed, out. Without motion, the first piece shows on brand.
+  const items = [...document.querySelectorAll<HTMLElement>('.ht-item')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (items.length) {
+    if (still) items[0].dataset.s = 'fixed';
+    else {
+      let i = 0;
+      const steps: [string, number][] = [['in', 0], ['marked', 1100], ['fixed', 2900], ['out', 4700]];
+      const run = () => {
+        const el = items[i];
+        steps.forEach(([s, at]) => setTimeout(() => (el.dataset.s = s), at));
+        setTimeout(() => { delete el.dataset.s; i = (i + 1) % items.length; run(); }, 5200);
+      };
+      run();
+    }
+  }
+</script>
+
+<style>
+  .ht{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;--ok:#1FA39A;width:100%}
+  .ht-stage{position:relative;height:440px}
+  .ht-item{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;transform:translateX(60px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .ht-item[data-s]{opacity:1;transform:none}
+  .ht-item[data-s="out"]{opacity:0;transform:translateX(-60px)}
+  .ht-cap{align-self:flex-start;margin:0 0 14px;font:400 15px/1.3 var(--mk-font);color:var(--mk-muted)}
+  .ht-cap b{font-weight:500;color:var(--mk-text);margin-right:6px}
+  .ht-item[data-k="deck"] .ht-cap,.ht-item[data-k="banner"] .ht-cap{margin-left:0}
+  .ht-item[data-k="ad"] .ht-cap,.ht-item[data-k="email"] .ht-cap{margin-left:calc(50% - 170px)}
+  .ht-piece{position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+  .deck,.banner{width:100%;aspect-ratio:16/9}
+  .ad,.email{width:340px;aspect-ratio:1/1}
+
+  /* the slop: marked in coral, then folds away or gives way to the right version */
+  .slop{transition:opacity .45s,outline-color .3s}
+  .ht-item[data-s="marked"] .slop{outline:2px solid var(--mark);outline-offset:5px}
+  .slop--fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1),opacity .4s}
+  .slop--fold > *{overflow:hidden;min-height:0}
+  .ht-item[data-s="fixed"] .slop--fold,.ht-item[data-s="out"] .slop--fold{grid-template-rows:0fr;opacity:0}
+  .swap{display:grid;margin:0}
+  .swap > *{grid-area:1/1}
+  .swap .good{opacity:0;transition:opacity .45s .2s}
+  .ht-item[data-s="fixed"] .swap .slop,.ht-item[data-s="out"] .swap .slop{opacity:0}
+  .ht-item[data-s="fixed"] .swap .good,.ht-item[data-s="out"] .swap .good{opacity:1}
+
+  /* the slip: says what's wrong, then turns to "On brand" */
+  .slip{position:absolute;right:-12px;bottom:18px;display:grid;opacity:0;scale:.85;rotate:-3deg;transition:opacity .3s,scale .45s cubic-bezier(.3,1.6,.5,1);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .slip > span{grid-area:1/1;display:flex;align-items:center;gap:7px;padding:9px 14px 9px 10px;color:#fff;font:500 14px/1 var(--mk-font);white-space:nowrap;transition:opacity .3s}
+  .slip :global(svg){width:15px;height:15px;flex:none}
+  .slip-bad{background:var(--mark)}
+  .slip-ok{background:var(--ok);opacity:0}
+  .ht-item[data-s="marked"] .slip,.ht-item[data-s="fixed"] .slip{opacity:1;scale:1}
+  .ht-item[data-s="fixed"] .slip-bad{opacity:0}
+  .ht-item[data-s="fixed"] .slip-ok{opacity:1}
+
+  /* YourBrand's four pieces */
+  .yb{font:400 22px/1 var(--mk-display);color:var(--ink)}
+  .yb--sm{font-size:15px;color:#fff}
+  .deck{background:var(--sand);padding:6% 7%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+  .deck-h{font:400 clamp(34px,3.4vw,50px)/.95 var(--mk-display);color:var(--ink);margin:0}
+  .pills{display:flex;gap:6px;margin:12px 0 0;padding:0 0 2px}
+  .pills span{font:500 12px/1 var(--mk-font);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px}
+  .ad{background:var(--teal);padding:12% 11%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .ad-k{font:500 12px/1 var(--mk-font);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0;padding:2px 0}
+  .ad .slop--fold{justify-self:start;align-self:flex-start}
+  .ad-h{font:400 34px/.95 var(--mk-display);color:var(--ink);margin:0}
+  .ad-b{align-self:flex-start;margin-top:8px;background:var(--ink);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
+  .email{background:#fff;display:flex;flex-direction:column}
+  .email-top{background:var(--ink);padding:14px 16px}
+  .email-body{flex:1;padding:22px 18px 24px;display:flex;flex-direction:column;gap:8px}
+  .email-body .swap{margin:0 0 10px;justify-self:start;align-self:flex-start}
+  .email-h{font:400 34px/1.1 var(--mk-display);color:var(--ink)}
+  .email-h--bad{font-family:Georgia,"Times New Roman",serif}
+  .ln{display:block;height:7px;background:#E6E3DC;border-radius:2px}
+  .ln--s{width:60%}
+  .email-b{align-self:flex-start;margin-top:auto;background:var(--teal);color:#fff;font:500 12px/1 var(--mk-font);padding:9px 12px}
+  .banner{background:var(--ink);padding:0 7%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .banner .swap{justify-self:start;align-self:flex-start}
+  .banner-h{font:400 34px/1.1 var(--mk-display);color:#fff}
+  .banner-h--bad{font:italic 400 30px/1.2 Georgia,"Times New Roman",serif}
+  .banner-f{font:400 15px/1 var(--mk-display);color:var(--teal);margin:0}
+  @media (max-width: 480px){
+    .ht-stage{height:360px}
+    .ad,.email{width:280px}
+    .ht-item[data-k="ad"] .ht-cap,.ht-item[data-k="email"] .ht-cap{margin-left:calc(50% - 140px)}
+    .deck-h{font-size:32px}
+    .slip{right:0}
+  }
+</style>
