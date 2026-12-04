@@ -4,24 +4,31 @@
 // scroll progress through the wrapper sets how many words are lit. Once it's fully lit there's a
 // short hold, then the page carries on. "Why us" stays as a hidden heading for screen readers and
 // the nav link. With reduced motion it's simply shown fully lit, no pinning.
-// Used near the top of the About page, titled "Why we started".
-interface Props { title?: string }
-const { title = 'Why us' } = Astro.props;
-const statement =
-  'We’ve spent our careers building brands and working inside AI. ' +
-  'We watched it land in marketing teams everywhere, and we watched everyone’s work slowly start to look the same. ' +
-  'Marketann is what we built to keep brands recognisable while they get all the speed AI gives them.';
-const words = statement.split(' ');
+// On the About page it opens the page: `lead` is the page's heading, shown first and already lit,
+// and becomes the page's (hidden) h1 so the statement reads as one piece.
+interface Props { title?: string; lead?: string }
+const { title = 'Why us', lead } = Astro.props;
+// Short paragraphs, one thought each, so it reads easily rather than as one block.
+const paras = [
+  'We’ve spent our careers building brands and working inside AI.',
+  'We watched it land in marketing teams everywhere, and we watched everyone’s work slowly start to look the same.',
+  'Marketann is what we built to keep brands recognisable while they get all the speed AI gives them.',
+];
 ---
 
-<section class="mk-section why" id="why-us" aria-labelledby="why-title">
-  <h2 class="mk-sr" id="why-title">{title}</h2>
-  <div class="why-scroll" id="why-scroll">
+<section class:list={['mk-section why', { 'why--lead': lead }]} id="why-us" aria-labelledby="why-title">
+  {lead ? <h1 class="mk-sr" id="why-title">{lead}</h1> : <h2 class="mk-sr" id="why-title">{title}</h2>}
+  <div class="why-scroll" id="why-scroll" data-lead={lead ? "" : undefined}>
     <div class="why-sticky">
       <div class="mk-wrap">
-        <p class="statement" aria-label={statement}>
-          {words.map((w) => <span class="w" aria-hidden="true">{w} </span>)}
-        </p>
+        <div class:list={["statement", { "statement--lead": lead }]}>
+          {lead && (
+            <p aria-hidden="true">{lead.split(' ').map((w) => <span class="w w--lead">{w} </span>)}</p>
+          )}
+          {paras.map((t) => (
+            <p><span class="mk-sr">{t}</span>{t.split(' ').map((w) => <span class="w" aria-hidden="true">{w} </span>)}</p>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -34,10 +41,19 @@ const words = statement.split(' ');
   .why-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}  /* svh: the visible height on phones, with the address bar showing */
   .why-sticky .mk-wrap{width:100%}
   /* preferred size; the script shrinks it if needed so the pinned paragraph always fits the screen with room to spare */
-  .statement{font:400 clamp(32px,4.95vw,70px)/1.02 var(--mk-display);color:var(--mk-text);margin:0;max-width:1200px;text-wrap:pretty}
-  @media (max-width: 900px){ .statement{font-size:clamp(32px,5.8vw,48px)} }  /* grows on tablets */
+  .statement{font:400 clamp(28px,3.7vw,54px)/1.04 var(--mk-display);color:var(--mk-text);max-width:1100px}
+  .statement p{margin:0;text-wrap:pretty}
+  .statement p + p{margin-top:.6em}
+  /* with a lead line, it reads as the headline and the story underneath is smaller */
+  .statement--lead p + p{font-size:.68em;margin-top:.8em}
+  .statement--lead p:nth-child(2){margin-top:1.1em}
+  @media (max-width: 900px){ .statement{font-size:clamp(28px,5.4vw,44px)} }  /* grows on tablets */
   /* each word starts dim; the script raises --lit from 0 to 1 */
   .w{opacity:calc(.14 + .86 * var(--lit, 0))}
+  .w--lead{opacity:1}
+  /* opening the page: no rule above, and less space before it */
+  .why--lead{border-top:0;padding-top:0}
+  @media (max-width: 900px){ .why--lead{padding-top:56px} }
 
   /* Tablets and phones, and reduced motion: no pinning or lighting, just the statement in white */
   @media (max-width: 900px){
@@ -54,7 +70,7 @@ const words = statement.split(' ');
 
 <script>
   const track = document.getElementById('why-scroll');
-  const words = track ? [...track.querySelectorAll<HTMLElement>('.w')] : [];
+  const words = track ? [...track.querySelectorAll<HTMLElement>('.w:not(.w--lead)')] : [];
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const para = track?.querySelector<HTMLElement>('.statement');
   // the effect only runs on desktop widths (matches the 900px breakpoint in the CSS)
@@ -82,6 +98,7 @@ const words = statement.split(' ');
   }
 
   if (track && words.length && !reduced) {
+    const leadTop = track.hasAttribute('data-lead') ? track.getBoundingClientRect().top + window.scrollY : null;
     let ticking = false;
     const update = () => {
       ticking = false;
@@ -89,7 +106,8 @@ const words = statement.split(' ');
       const r = track.getBoundingClientRect();
       // start just before the paragraph pins; finish with a quarter screen
       // of pinned scroll to spare, so it holds fully lit for a moment before moving on
-      const start = vh * 0.25;
+      // when it opens the page, start from wherever it sits at the very top, so only the lead is lit on arrival
+      const start = leadTop ?? vh * 0.25;
       const end = -(r.height - vh) + vh * 0.25;
       const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
       const lit = p * words.length;
