@@ -26,12 +26,12 @@ const changes = [
 
 <Base
   title="Work with us | Marketann"
-  description="We help companies use AI everywhere and still look like themselves."
+  description="We know brands and we know AI. We’re in this with you."
 >
   <Header />
   <main id="top">
     <div class="mk-wrap mk-intro">
-      <h1>We help companies use AI everywhere and still look like themselves</h1>
+      <h1>We know brands and we know AI.<br>We’re in this <span style="white-space:nowrap">with you.</span></h1>
       <h2 class="drift-title">Every team makes things with AI now. <span>It fills the gaps with things your brand would never do.</span></h2>
       <ul class="desk" aria-label="Four things teams made with AI, each with what it got wrong">
         <li class="piece-wrap pw--deck" style="--i:0">
@@ -153,6 +153,8 @@ const changes = [
 <style>
   /* Opening: the headline on its own, then a titled "desk" of four things AI made, each marked up like a proof */
   .mk-intro{padding-bottom:96px}
+  /* two short sentences, one per line on desktop */
+  .mk-intro h1{max-width:none;font-size:clamp(36px,4.4vw,64px)}
   .drift-title{font:500 clamp(24px,2.3vw,32px)/1.3 var(--mk-font);letter-spacing:-.015em;color:var(--mk-text);margin:120px 0 0;max-width:860px}
   .drift-title span{color:var(--mk-muted)}
   .desk{--ink:#1E2240;--teal:#1FA39A;--sand:#EFE6D6;--mark:#F2603F;--gap:36px;--row:5.5556;--slots:3;list-style:none;margin:64px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:120px var(--gap);margin-bottom:60px}
