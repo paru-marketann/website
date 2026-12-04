@@ -8,12 +8,12 @@
 // and becomes the page's (hidden) h1 so the statement reads as one piece.
 interface Props { title?: string; lead?: string }
 const { title = 'Why us', lead } = Astro.props;
-const leadWords = lead ? lead.split(' ') : [];
-const statement =
-  'We’ve spent our careers building brands and working inside AI. ' +
-  'We watched it land in marketing teams everywhere, and we watched everyone’s work slowly start to look the same. ' +
-  'Marketann is what we built to keep brands recognisable while they get all the speed AI gives them.';
-const words = statement.split(' ');
+// Short paragraphs, one thought each, so it reads easily rather than as one block.
+const paras = [
+  'We’ve spent our careers building brands and working inside AI.',
+  'We watched it land in marketing teams everywhere, and we watched everyone’s work slowly start to look the same.',
+  'Marketann is what we built to keep brands recognisable while they get all the speed AI gives them.',
+];
 ---
 
 <section class:list={['mk-section why', { 'why--lead': lead }]} id="why-us" aria-labelledby="why-title">
@@ -21,10 +21,14 @@ const words = statement.split(' ');
   <div class="why-scroll" id="why-scroll" data-lead={lead ? "" : undefined}>
     <div class="why-sticky">
       <div class="mk-wrap">
-        <p class="statement" aria-label={lead ? `${lead} ${statement}` : statement}>
-          {leadWords.map((w) => <span class="w w--lead" aria-hidden="true">{w} </span>)}
-          {words.map((w) => <span class="w" aria-hidden="true">{w} </span>)}
-        </p>
+        <div class="statement">
+          {lead && (
+            <p aria-hidden="true">{lead.split(' ').map((w) => <span class="w w--lead">{w} </span>)}</p>
+          )}
+          {paras.map((t) => (
+            <p><span class="mk-sr">{t}</span>{t.split(' ').map((w) => <span class="w" aria-hidden="true">{w} </span>)}</p>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -37,8 +41,10 @@ const words = statement.split(' ');
   .why-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}  /* svh: the visible height on phones, with the address bar showing */
   .why-sticky .mk-wrap{width:100%}
   /* preferred size; the script shrinks it if needed so the pinned paragraph always fits the screen with room to spare */
-  .statement{font:400 clamp(32px,4.95vw,70px)/1.02 var(--mk-display);color:var(--mk-text);margin:0;max-width:1200px;text-wrap:pretty}
-  @media (max-width: 900px){ .statement{font-size:clamp(32px,5.8vw,48px)} }  /* grows on tablets */
+  .statement{font:400 clamp(28px,3.7vw,54px)/1.04 var(--mk-display);color:var(--mk-text);max-width:1100px}
+  .statement p{margin:0;text-wrap:pretty}
+  .statement p + p{margin-top:.6em}
+  @media (max-width: 900px){ .statement{font-size:clamp(28px,5.4vw,44px)} }  /* grows on tablets */
   /* each word starts dim; the script raises --lit from 0 to 1 */
   .w{opacity:calc(.14 + .86 * var(--lit, 0))}
   .w--lead{opacity:1}
